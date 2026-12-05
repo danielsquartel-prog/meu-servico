@@ -1,0 +1,687 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0f0a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Meu Serviço">
+<meta name="robots" content="noindex,nofollow">
+<title>Meu Serviço</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch.png">
+<style>
+:root{
+  --bg:#0b0f0a;--bg2:#121810;--txt:#eef0e6;--mut:#a9b09a;--mut2:#7d856f;
+  --brass:#c9a24a;--brass2:#e6c675;--on-brass:#1b1608;
+  --ok:#5fbf7a;--ok-t:#8fe0a6;--warn:#e8b04a;--warn-t:#f3cc7f;--bad:#e2675a;--bad-t:#f19a90;--info:#6aa8e8;--info-t:#a9cdf5;
+  --red:#d9453a;--redbg:rgba(217,69,58,.22);--blk:#e9ecdf;--blkbg:rgba(255,255,255,.05);
+  --estp:#5ec8e6;--estv:#ff7bd0;
+  --g1:rgba(255,255,255,.13);--g2:rgba(255,255,255,.04);--line:rgba(255,255,255,.14);--line2:rgba(255,255,255,.08);
+  --blob1:#4b5d2c;--blob2:#8a6a24;--blob3:#26402d;--shadow:0 10px 30px rgba(0,0,0,.35);
+  --r:22px;--fs:clamp(1rem,.92rem + .35vw,1.1rem);
+  --safe-b:env(safe-area-inset-bottom,0px);--safe-t:env(safe-area-inset-top,0px);
+}
+@media (prefers-color-scheme:light){:root{
+  --bg:#eef0e6;--bg2:#e3e7d8;--txt:#18200f;--mut:#4d5640;--mut2:#69725a;
+  --brass:#8a6516;--brass2:#a87b1c;--on-brass:#fff;
+  --ok:#2e7d46;--ok-t:#1f6a37;--warn:#a86a00;--warn-t:#8a5600;--bad:#b3392d;--bad-t:#9c2c21;--info:#2f6db0;--info-t:#245a94;
+  --red:#c0352b;--redbg:rgba(192,53,43,.16);--blk:#18200f;--blkbg:rgba(0,0,0,.04);
+  --estp:#0a7fa3;--estv:#c02a92;
+  --g1:rgba(255,255,255,.78);--g2:rgba(255,255,255,.5);--line:rgba(30,40,20,.16);--line2:rgba(30,40,20,.09);
+  --blob1:#b9c79a;--blob2:#e6cf94;--blob3:#a9c4ad;--shadow:0 10px 30px rgba(40,50,20,.15);
+}}
+svg{width:1.2em;height:1.2em}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{background:var(--bg);color:var(--txt);font:400 var(--fs)/1.45 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+input{-webkit-user-select:text;user-select:text}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+:focus-visible{outline:2px solid var(--brass2);outline-offset:2px;border-radius:10px}
+.grow{flex:1;min-width:0}
+.mut{color:var(--mut)}.small{font-size:.82rem}.mono{font-variant-numeric:tabular-nums}
+.bgfx{position:fixed;inset:0;overflow:hidden;z-index:0;pointer-events:none}
+.blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.8}
+.b1{width:60vmax;height:60vmax;background:var(--blob1);top:-20vmax;left:-25vmax;animation:fl1 26s ease-in-out infinite alternate}
+.b2{width:45vmax;height:45vmax;background:var(--blob2);top:30vh;right:-25vmax;opacity:.45;animation:fl2 30s ease-in-out infinite alternate}
+.b3{width:55vmax;height:55vmax;background:var(--blob3);bottom:-25vmax;left:-10vmax;animation:fl1 34s ease-in-out infinite alternate-reverse}
+@keyframes fl1{to{transform:translate(6vmax,4vmax)}}@keyframes fl2{to{transform:translate(-5vmax,-6vmax)}}
+@media (prefers-reduced-motion:reduce){.blob{animation:none}}
+.glass{background:linear-gradient(145deg,var(--g1),var(--g2));backdrop-filter:blur(22px) saturate(140%);-webkit-backdrop-filter:blur(22px) saturate(140%);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.14)}
+#app{position:relative;z-index:1;height:100%;display:flex;flex-direction:column}
+header.top{padding:calc(14px + var(--safe-t)) 18px 8px;display:flex;align-items:center;gap:10px}
+.top .grow{flex:1;min-width:0}
+.top .ttl{font-weight:800;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--brass2)}
+.top h1{font-weight:750;font-size:clamp(1.35rem,1.1rem + 1.2vw,1.75rem);letter-spacing:-.01em;line-height:1.15}
+.icb{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;flex:0 0 auto}
+.icb svg{width:21px;height:21px}
+#view{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:4px 14px calc(96px + var(--safe-b));-webkit-overflow-scrolling:touch}
+.wrap{max-width:640px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+.card{padding:16px 16px}
+.card h2{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);font-weight:750;margin-bottom:8px}
+nav.tabs{position:fixed;left:10px;right:10px;bottom:calc(10px + var(--safe-b));z-index:5;display:flex;justify-content:space-around;padding:6px;max-width:620px;margin:0 auto;border-radius:24px}
+nav.tabs button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 2px;border-radius:17px;font-size:.66rem;font-weight:650;color:var(--mut)}
+nav.tabs button svg{width:22px;height:22px}
+nav.tabs button.on{color:var(--on-brass);background:linear-gradient(180deg,var(--brass2),var(--brass))}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 16px;border-radius:15px;border:1px solid var(--line);background:var(--g2);font-weight:650}
+.btn svg{width:19px;height:19px}
+.btn.pri{background:linear-gradient(180deg,var(--brass2),var(--brass));color:var(--on-brass);border-color:transparent}
+.btn.danger{color:var(--bad-t);border-color:color-mix(in srgb,var(--bad) 45%,transparent)}
+.btn.sm{min-height:40px;padding:6px 12px;font-size:.88rem}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:999px;font-size:.74rem;font-weight:700;border:1px solid var(--line);white-space:nowrap}
+.p-v{background:var(--redbg);color:var(--bad-t);border-color:color-mix(in srgb,var(--red) 50%,transparent)}
+.p-p{background:var(--blkbg);color:var(--txt)}
+.p-ok{color:var(--ok-t);border-color:color-mix(in srgb,var(--ok) 45%,transparent)}
+.p-w{color:var(--warn-t);border-color:color-mix(in srgb,var(--warn) 45%,transparent)}
+.p-i{color:var(--info-t);border-color:color-mix(in srgb,var(--info) 45%,transparent)}
+.hero{padding:20px 18px;position:relative;overflow:hidden}
+.hero .k{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--brass2);font-weight:800}
+.hero .d{font-size:clamp(1.9rem,1.5rem + 2vw,2.5rem);font-weight:800;letter-spacing:-.02em;line-height:1.08;margin:6px 0 4px}
+.hero .f{font-size:1.05rem;font-weight:650}
+.hero .cdn{position:absolute;right:16px;top:16px;text-align:center;min-width:66px;padding:8px 10px;border-radius:16px;border:1px solid var(--line);background:var(--g2)}
+.hero .cdn b{display:block;font-size:1.6rem;line-height:1}
+.hero .cdn small{font-size:.66rem;color:var(--mut);text-transform:uppercase;letter-spacing:.08em}
+.hero.v{border-color:color-mix(in srgb,var(--red) 55%,transparent);background:linear-gradient(145deg,color-mix(in srgb,var(--red) 22%,transparent),var(--g2))}
+.est{border-style:dashed}
+.row{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line2)}
+.row:first-of-type{border-top:0}
+.row .grow{flex:1;min-width:0}
+.row b{font-weight:650}
+.foot{font-size:.78rem;color:var(--mut);text-align:center;padding:6px 10px 2px;line-height:1.4}
+.foot b{color:var(--warn-t)}
+.warnbox,.infobox{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:16px;font-size:.88rem;border:1px solid}
+.warnbox{border-color:color-mix(in srgb,var(--warn) 45%,transparent);background:color-mix(in srgb,var(--warn) 10%,transparent)}
+.infobox{border-color:color-mix(in srgb,var(--info) 40%,transparent);background:color-mix(in srgb,var(--info) 9%,transparent)}
+.warnbox svg,.infobox svg{width:20px;height:20px;flex:0 0 auto;margin-top:1px}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+.chip{flex:0 0 auto;padding:8px 13px;border-radius:999px;border:1px solid var(--line);background:var(--g2);font-size:.85rem;font-weight:650}
+.chip.on{background:linear-gradient(180deg,var(--brass2),var(--brass));color:var(--on-brass);border-color:transparent}
+.chip.v:not(.on){border-color:color-mix(in srgb,var(--red) 60%,transparent);color:var(--bad-t)}
+/* calendário */
+.calh{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.calh b{flex:1;text-align:center;font-size:1.1rem;text-transform:capitalize}
+.calg{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.calg .wd{font-size:.68rem;text-align:center;color:var(--mut);font-weight:700;padding-bottom:2px}
+.cd{position:relative;aspect-ratio:1/1.05;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:650;font-size:.95rem;background:var(--blkbg);border:2px solid transparent}
+.cd.vr{background:var(--redbg);color:var(--bad-t)}
+.cd.out{opacity:.35}
+.cd.hj{box-shadow:inset 0 0 0 2px var(--brass2)}
+.cd.ja{background:var(--mut2);color:var(--bg)}
+.cd.ja.vr{background:color-mix(in srgb,var(--red) 70%,#000);color:#fff}
+.cd.esc{background:var(--brass2);color:var(--on-brass)}
+.cd.esc.vr{background:var(--red);color:#fff}
+.cd.ep{border:2px dashed var(--estp)}
+.cd.ev{border:2px dashed var(--estv)}
+.cd.tr::after{content:'';position:absolute;left:18%;right:18%;top:50%;height:2px;background:currentColor;transform:rotate(-20deg)}
+.cd i{position:absolute;bottom:3px;font-style:normal;font-size:.55rem;line-height:1}
+.leg{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;margin-top:12px;font-size:.78rem;color:var(--mut)}
+.leg span{display:flex;align-items:center;gap:7px}
+.leg s{width:18px;height:18px;border-radius:6px;flex:0 0 auto;text-decoration:none;display:inline-block;border:2px solid transparent}
+/* guarnição */
+.gl{font-size:.74rem;color:var(--mut);font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.gp{font-weight:650}
+.gp.me{color:var(--brass2)}
+.gp.x{text-decoration:line-through;opacity:.6}
+.mk{font-size:.75rem;color:var(--warn-t)}
+/* telas cheias */
+.full{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:calc(24px + var(--safe-t)) 22px calc(24px + var(--safe-b));overflow-y:auto}
+.full .box{width:100%;max-width:440px;padding:24px 20px;display:flex;flex-direction:column;gap:14px}
+.full h2{font-size:1.35rem;font-weight:800;line-height:1.2}
+.full p{color:var(--mut)}
+.crest{width:84px;height:84px;margin:0 auto;position:relative;border-radius:22px;overflow:hidden}
+.crest img{width:100%;height:100%;object-fit:contain}
+.crest::after{content:'';position:absolute;inset:-40%;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.55) 50%,transparent 60%);animation:shine 3.2s ease-in-out infinite}
+@keyframes shine{0%{transform:translateX(-60%)}60%,100%{transform:translateX(60%)}}
+.dots{display:flex;justify-content:center;gap:14px;margin:6px 0}
+.dots i{width:16px;height:16px;border-radius:50%;border:2px solid var(--brass2)}
+.dots i.f{background:var(--brass2)}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.pad button{height:62px;border-radius:18px;font-size:1.5rem;font-weight:700;border:1px solid var(--line);background:var(--g2)}
+.pad button:active{transform:scale(.96)}
+.shake{animation:shk .4s}
+@keyframes shk{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.in{width:100%;min-height:50px;padding:10px 14px;border-radius:14px;border:1px solid var(--line);background:var(--g2);outline:none}
+.list{max-height:46vh;overflow-y:auto;border-radius:14px;border:1px solid var(--line2)}
+.list button{display:flex;width:100%;text-align:left;padding:12px 14px;border-top:1px solid var(--line2);gap:8px;align-items:center}
+.list button:first-child{border-top:0}
+.list svg{width:18px;height:18px;flex:0 0 auto;color:var(--mut)}
+.list .grp{padding:8px 14px;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--brass2);font-weight:800;background:var(--g2)}
+.step{display:flex;gap:12px;align-items:flex-start}
+.step b.n{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--brass);color:var(--on-brass);flex:0 0 auto;font-size:.9rem}
+.ios-ic{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:8px;border:1px solid var(--line);vertical-align:middle;margin:0 3px}
+.ios-ic svg{width:18px;height:18px;color:var(--info-t)}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:12px;border-radius:14px;border:1px solid var(--line)}
+.chk input{width:22px;height:22px;flex:0 0 auto;accent-color:var(--brass)}
+/* folha (bottom sheet) */
+dialog{border:0;padding:0;background:transparent;color:inherit;max-width:none;max-height:none;width:100%;height:100%}
+dialog::backdrop{background:rgba(0,0,0,.5)}
+dialog .sh{position:absolute;left:0;right:0;bottom:0;max-height:88vh;overflow-y:auto;padding:18px 18px calc(18px + var(--safe-b));border-radius:26px 26px 0 0;max-width:640px;margin:0 auto;background:var(--bg2);border:1px solid var(--line);animation:up .25s ease}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+dialog .sh h3{font-size:1.15rem;margin-bottom:10px}
+#toast{position:fixed;left:50%;bottom:calc(92px + var(--safe-b));transform:translateX(-50%);z-index:60;padding:11px 16px;border-radius:14px;background:var(--bg2);border:1px solid var(--line);box-shadow:var(--shadow);font-size:.9rem;font-weight:600;max-width:92vw;opacity:0;pointer-events:none;transition:opacity .25s}
+#toast.on{opacity:1}
+/* tutorial */
+#tut{position:fixed;inset:0;z-index:40;pointer-events:auto}
+#tut .hole{position:fixed;border-radius:18px;box-shadow:0 0 0 9999px rgba(0,0,0,.62);transition:all .3s;pointer-events:none}
+#tut .tip{position:fixed;left:16px;right:16px;max-width:460px;margin:0 auto;padding:16px;border-radius:18px;background:var(--bg2);border:1px solid var(--brass);box-shadow:var(--shadow)}
+#tut .tip p{margin:6px 0 12px;color:var(--mut);font-size:.92rem}
+/* proteção */
+#wm{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;opacity:.07}
+#wm span{position:absolute;white-space:nowrap;transform:rotate(-28deg);font-weight:800;font-size:13px}
+.idt{font-size:.68rem;color:var(--mut2);font-weight:600;letter-spacing:.02em;margin-top:1px}
+html.hid #app,html.hid dialog,html.hid .full{filter:blur(22px) brightness(.4)}
+.ban{display:flex;gap:10px;align-items:center;padding:12px 14px}
+.ban svg{width:22px;height:22px;flex:0 0 auto;color:var(--brass2)}
+.upd{font-size:.74rem;color:var(--mut);display:flex;align-items:center;gap:6px;justify-content:center}
+.spin{width:12px;height:12px;border-radius:50%;border:2px solid var(--mut2);border-top-color:var(--brass2);animation:sp 1s linear infinite;display:inline-block}
+@keyframes sp{to{transform:rotate(1turn)}}
+.ptr{height:0;overflow:hidden;display:flex;justify-content:center;align-items:center;transition:height .2s;color:var(--mut);font-size:.8rem}
+</style>
+</head>
+<body>
+<div class="bgfx"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
+<div id="app" hidden></div>
+<div id="scr"></div>
+<dialog id="dlg"></dialog>
+<div id="toast" role="status"></div>
+<script>
+'use strict';
+const VERSION='1.0.1';
+const PL={"it": 200000, "m": {"2026-12": {"s": "Ym7HXd9d7A/YNLFEWCca2g==", "i": "zu+739l9WNuXq/30", "c": "P/FfjLdCwZVhb44mkeRnSGu8w2/VzRA7Ryk/jBWcU7p2UE2V+jpmCXqoEipzYg0b6vPVbnqRyS5J5MqyAC5xieVf4/YP1Q0xzN/YC2pqfKl7UwzrPZU+z7P2rKN4Jqp9+eJ4GF3jnsdqhJ2yrVacwFlEARa9TA=="}, "2027-01": {"s": "APrc4qJyYZgS5bJGE69Rrg==", "i": "MEWo3nIyb35Omyk5", "c": "GBfag7N89J6YMPS00NDs34s0qkvRQuZRFm1E4PcwC4+9TOIVETtFxyu6cZh3GTVFhqVS1yrQ0+DNFR4QHlOAqd5ynt9+ZCIV2n8AUd14wwRpeRXE+PcCE1p0071u0rtRW38SHBncX5yapw7M9EmbG69YsNyl8A=="}, "2027-02": {"s": "VOMjSUHfN6TtJ241atRQoA==", "i": "I/+GWYDhiVABdH36", "c": "acf2j0i8zZvr86MH0adPVXERoM8lDkppI1bDTJ9Y7r8IRsjDMkwa21pv9Ktul9GVBilSRNfC5zcIgYKXeN2j3aG+ey6J6s0w2aWsXZomem0NBzhML17ybHMGGGX8s6CZFbrHvUWSKk5i052VJUfBDts4dNCNMg=="}, "2027-03": {"s": "+/ECw+2AGeo8Bv4noqxMEA==", "i": "UpBsG/xsASMA+WRl", "c": "Bll9u18csDXTLfmzOsGoKM+/Pa6We+iJqmIyXnAfkhe35nUnvqo3kVi0BiJTtOHUkfebHAB0wrfEqS70twPmCDVtL8gFk3KJeqEXUn0SkWXIBIzVYdFOik4w7xvlYC9t22ZlHFWy5/aRXVo0LsWwr4NOONJLEw=="}, "2027-04": {"s": "jVlzcAr3ND42BuuYZmT8Zw==", "i": "MyYkjRf5yuZ1IPbf", "c": "NGfrEr/KQWFM4fKOFscrKLmarCtmHAZvIIc9DLM6W/JZJ3jHZeDNbLSQVl4tpy+3wu2ZNnNzigTgZTa0b57NLAAJZfBCPad5xOPOv9F/A1qqMrVeIAqfNIguwMz2bIwH12SoQxuYABTvcBW4RR3EV+WGuEYung=="}, "2027-05": {"s": "qlNzfQdg/rwPY6wpJ/30Qw==", "i": "Iqi1KJ8Yfo8tBpoJ", "c": "0WVKg5psS9sXYy1aFrVaK3UGbWuck4FWszqHrru0m1x8rp6l8zSLEhOMFhEhsRB1HEqiG2R+badyM5uNSUaug4rRrhh6kP89edwsZea+B1Lz5JV6bPIvhiAJdROMtdooPRBu9dm3IheMWJopl0f6I5Y3Qk8RZg=="}, "2027-06": {"s": "gByPLmw7CBJbbfSvhODtCA==", "i": "KbiT+kEfw2kiysgO", "c": "FmTK6oqC1ZIWi2E+5N1XJecCM/vkqkdPRZIPIpGFA3sciPN7bFMJIf3LcqIA/yy411s4xTa5zjeI7EGQ63G6e7fdijPfCXxBlNaoXQ/JpY+EsUCsYL4FU3VWfZ2fH3GyEJvgjUaQoev4UtrLrsd9PF1eyH0Buw=="}, "2027-07": {"s": "1RzJOi774Wq3Tz5dbUiXRQ==", "i": "OUkHzs/a7Hc2np8z", "c": "iPbNkvsmUhVehgALFjjy1HuaRyXQwc7R3DJeiOcTIgpK0Y3orXtLJ5T7YjGmqjIWpYq1T8UkvVkb49Zw4xFYdpri0WJULL7BFpv42N7GzxhIMS3j5/vedxObjQ0sRmEMLB1aMGP3WPL+NiOApFg+jGScrqFbKA=="}, "2027-08": {"s": "3gvB7E9xSjC8GI1ICEbBdw==", "i": "td4Fv2BICOoU6RkS", "c": "lJhWddQJwHZjsmbVEXY4vUFXu10XMZkLTyPqLY8JM4HlaVVNoIG6TXnl8g3luj4FaO8ulMM8xhzQhitRQFkism5r8jxtvlRNtaj0y27qC/nV/12zgZ8QOlNTgUjX8dVqWAr8W3c4f4muqO/a3XFUF1AcGX+O/Q=="}, "2027-09": {"s": "xn+5fo5E1HmgPsfmVg0+9w==", "i": "KT00s8D4nVUXkbl/", "c": "TeqxBn1cFngrP913Ouc7L09RaZqCZsy+zWnI4OZqUNwBL6EdWgPeP86S+t/OHTGI6sPGfvB/Kpt1K8oKAoR7TWiVVWwGBAezx7vPbjiCPj9gFylmYJ6lHP0rIPsoTpFGP711gW5qGpXqFfTvGc+geavS+sev+A=="}, "2027-10": {"s": "tGcdLeIF01ICxDjsr+rVjw==", "i": "qjUwj5eKRSY54zXp", "c": "imt/1L4rgdd8+uLkv8ZYs9uyLgFgKXsCS0J8s4ooWiaj16djxlOnbJAj0ct9FTGqIEJUYZFgEhLC7Q2HwYQXHFR/K1ie+gcz0Z8wHy9ld/eWr8XP4z0i1/xSwhDWs0TRGyZH3MpUbg0LyWd2Oh7yAdf3aVk18g=="}, "2027-11": {"s": "c6Rgtr9MZX07EHPZq0Vwvg==", "i": "E1AGa8lielfcYxnU", "c": "NXlRkp9Rm1o4bSOHjxnvBQ4bfsgkQCEgwJngMuwRlHi1nIgbra3e/+t1vyxKWAPSbYjLBDMY948KJ5FTR5iJcEHV9BB6NPF6L7Nbzw5Dc83H+gPJCANle1I7267XrjLIcQzlKz5Ki05qh4wtReSu2eb4ZzGSoA=="}, "2027-12": {"s": "sSpOdhYVN0SOZhxEWT7+TA==", "i": "NxhvDRMepKnpXq3Q", "c": "waYZTtURTMyB8/eIJktxbp/YbVc4x9XNf/TLq/967e9ILaXKdQbFnGzF8fI9LI0CtjyhDvM1zjb+xiBJlBHuRJuAxrd/KCKrcb2EVxzyeq6ESBAwyYO782KAU2VBHKi8nzTU2hfCT/ziVoinCu/8B12Lo+EEng=="}, "2028-01": {"s": "j6hoScExS/yAyenCtROoyA==", "i": "4WLGUFzarfxYJZRf", "c": "EVEDtAus/PJqosZesWO7PZmkTTqKTviR3Gw2prbeM5aPGsVI4qP8Txf2FwfxocZPwDrJLSxi86m82iy7w65tmOf5SFTxSbaB6gMQQSM+gqjTjT4isa+jIRdzsg/jTyNkhnSJpqbXpNlgve7pB5b42qMg5IhbRw=="}, "2028-02": {"s": "BIQjcafb4eaCH7gsTYO47A==", "i": "4EX7S1v3nX+6irqy", "c": "3UqzNmSRryQ2g/MBLagwA/nlunJS7yU7YmS2DaEBbuL+odTRB1vo81BZHpqfNC4kEHPUS80+TD/aPwT9vXBK0eLcI9tierd84D72XRUyMnDxbuO+/Ie6nUECVfculwDO4snHYZqh68RvjjhD9naMyM4JtBFtUg=="}, "2028-03": {"s": "HKXQzH6wSa5Oh2TR1kYsUg==", "i": "8IPbM77or5tcGYSl", "c": "oVhfXZ8DtItPSE4LMQZE4j/8G5L4i0w7IK1wiG0HZkR2X6G10XCLpNWS6JQFpsvLoO+hwCR65WRB7g3soC3ocAGggkZr4ptXapIJOHc6e7KFsDC5h7ZS8UVVHqEqKWJoB6tmJ2Ax0KTfftht8gJ59yTde8Ew8Q=="}, "2028-04": {"s": "U9h989MpdSGqR475xvh1Wg==", "i": "WuQlsBZIoO38qvz6", "c": "DqY9h039yOhvt5NhjZrX8K1mu80wU8/gtq5x67qmEMv2gjfXGhyl8jZj7lsg758lLCVcIy60710upIbjGmCrzzVbltQFo/TFaTDSjfeOjO4fEfL38kWvzV+BiD/MwAv8rYghEbeSx1jioeiL2Fmyue7kFZtXUg=="}, "2028-05": {"s": "pn+XRF8FqCI2saP75VQPvw==", "i": "Yx4u3jbqrdnkfXan", "c": "wsFnXvYIG+DkK8hzPMSow0Ogy4AZwMyHTH64cm+Fw0Rhwox8G5NwV4zRvFxhNtsAT3tMWifxf5rxxZzdqCHLNvan3JXRgyYb0yfKY7ecXzZyojm8H211+SsT0h3mZ79jWHxyh8jPuIG2Y/he/l6RAY1+8443IQ=="}, "2028-06": {"s": "tVAH0EKJsfPVou/XIv3VMA==", "i": "JNIeaoIYhCAOjTdF", "c": "UxPz+EV4cVYjyZQ1FRo/Her3Xl5jRNByizcgSM7c+yvGbgs/6U8ZIWqrhSwKdeywKx6QlI+ByNQKCzuLbPmxP9uRq7fpFp7tvT0kccgMubkF4pRLEjEZR5ni9lpge4NCh0mFX/If8BRQCAR/xv77ZX5msTHfXQ=="}, "2028-07": {"s": "rTQ/ZcIzAPEWm77SP2uC4g==", "i": "HNtZCcdUO8a5MFsQ", "c": "jNiRyntTxb70N73OeiGQYSSnMEj9xi9Lb6++nzHNqmAHqkqdeXKZej2gFeo2mWNJgUM4NiCGA4F/jK68UKuZ48BkUh+UsXSUnR/0M65OElRMhntcUQzE7Vzp3vp3403y86zog3nI42x5mZ0ZC1t5bpqtrksQ1g=="}, "2028-08": {"s": "GwqTchKiutpBV/hjt1NjNg==", "i": "zS5sQ4XOlqwYEorw", "c": "ZdgUu8Yyknq8jQA5Oxt+MG6cw4UkNRAqbAE6FFd4q//aR9McYZ4RWts6oX57doeBKCpcRdqr/XwiMSDfqaHsT0WaZMnshMdWDaaBs40S9JQa9nqZaG5YEbi56WfLdwejsi36zXI7IH4SMsKqhJQ4iIvYbbKrRg=="}, "2028-09": {"s": "AyazNvtUjbq9hiwuL8Jw3g==", "i": "S/npIANFqEASbRDu", "c": "4wP0ve1ayfCQiumjioOC2T4a3O1ige136FGO0CRnrhEG2AySoFMxSBZQbV1Tg8xXhJRoCcMY4hYfHa9TGcxSfGZHFRzi86kTS6TWM7yz8SidAj481m82r4D4TtYZIvcjPdWMKwtTuzi6xUhFg2hYYs4WhzgGjQ=="}, "2028-10": {"s": "LqRyX+dqQtZ1tNgH9KilAw==", "i": "u1Tc8xaOw1pRijFc", "c": "1tgqHWVdv4g2Bzlyi+y2KIs7y1YCkhupIFYUfPUEYybCifEKV+tbJbv/wvXl6UkC+G/+ciQqoFvtqoDPiDE7NVnrkSKtt1kIyhQJAPS+NpTNfg8bHuhzhH2jxs3/Ruok/jyo+Ar+Sz7UVnxNC9rYe2H/Sdtcnw=="}, "2028-11": {"s": "LQvXmeUk2z+kEyKzxAFgOw==", "i": "YQWKP1uLL3LhW9v0", "c": "EjLwn/HfNo6p5+3YrKMwGm2mj5AkQWcFebqQTuS/MBxkzGyITFrXu7WFMaViI0o+FcjMlCCB0HCmoJcdIw9sm9gxrP1ZBfYJ5nepsERW2Ou3b835zqYSK+gQdXUvx0b5ev7+40pam5y/2kI++yhrtwT2C0zfdg=="}, "2028-12": {"s": "ueJ33sSBciUxgqTfONl6hA==", "i": "54FIB/OW3+D4PeUT", "c": "Oj7sdJM1BF4T/dIhxeDVuVEC49XdD+8jH4FM4dqBWJuebkl0OpJE/hRnpDF30/dFxdjBK81owH/kkwmPpDL0FzifLeIDvgrPTxgvaHmsaaLGp8gDO9nIDXFVjrOI+pIpdEbW8RDnMR3F9z9TPHX0novmg/lDWw=="}, "2029-01": {"s": "tk4Z3UzX3tNRPXxy/lBMNQ==", "i": "kegCLaFOnDieHAOb", "c": "m/iKunDq8X216ZuvGxBf9rvsvZygQFQikcEX1/GOyeDb6rRrE8F2QpLMx2JJom/rQ8CPRMRYVtq+XjjcLIKzYQdzQLrS6ANG5DqUIhUTLSVUn/ap3HWJW+NWKxP3Pmj8ztuJBXwR/9uWRc/0mbsO9NSa7E0GlA=="}, "2029-02": {"s": "RGvfagmmLHBApjLS+XxtPw==", "i": "IsP7MZlJiGiObYCf", "c": "F84lvjmH8NrfpNm9ff86tGuiQ9TBWKTCbc+w/AbDgMz1p9IyQZlMnTA4uWi66WMkgqhR9fiIAVtNP+ckZVO1SE1NSK4ZG08kIgWHY79K//BJfirLDuHeyBhPhxoya6j08naxi2TdUUjEx3cKlP+dBVfeoZcQ4A=="}, "2029-03": {"s": "52c3vGvvNkYF8qPPd+gy8Q==", "i": "vo9m4+5uOvgEgdat", "c": "pfAQcDlQkrqDevfcWFfCyO7FGU0lzK7QRICG4SjVa4tKxb+bYp3GMkl8vbWya0yxK2xUNkmicjlCNcVLTZGHujZt1VZ3NM6QxjXV7YOkeMBf3TTX6s1wzBW6R/wyuir7+3n7v8X+EwkwTJ2n7zut53Ycd8nYJg=="}, "2029-04": {"s": "5yRVGE9JiO809GlycAHZeQ==", "i": "CpapSvqbgzvZnGKv", "c": "Ihwsb8z0DL9cnNQXjfkUKGwkXSOCxS4G/8TYnd5rjTpaduJEve0g70NsYjL61ncR7DNNCskRerp6pT/sE2X1nTLwANINDq33sWYkw+MxpEqGpcTRl0N0B5jBvjrBanAW/20i41AKbEXT9H1I/hkFavnSWozBIA=="}, "2029-05": {"s": "nTJPf+NXquk09zinIOiqEQ==", "i": "n3+vHuKPfZxc7kny", "c": "iuWeMCm64EYUJ+Dh52WvyxKMYbNTLTcQLWQLMbLFQpGBxv78AO/g1fKIKvxtsdSnbG6D7rYSziuPgHjTPWE0y2i4Ffg3o7VYTDjLLlpZbC8nuNuhvx95pyK5udUVWYzP0bQ8IKPpeg0TQBE5bUJxsPKWLvr/Tg=="}, "2029-06": {"s": "nGTj+fzz4CfwiTObioT/uQ==", "i": "anKFPgOpFNc5oy4h", "c": "YaD5KnW9HSBXpQU50LSUapMtvQDPvj8ciRV4ljlAgJs44CHIMDtDr1e9Oesyql36IXpF9CFtNN7jTRcvXgdlocI5gbF0ce7r1wMYvmX8nXFX2ZFXf2Q/IHuGfgP8D+rCOdCBHLOAT8IqB4dQ9vQB8vXizp7k6g=="}, "2029-07": {"s": "FfuYbBEexJTMW7MMLS1EYg==", "i": "k7jKi3XCcGpyX/Nu", "c": "RzAcTIsWgcziqHb62bHaPsoVnS2njUy/ZTxqLqC3rQ/HhHutUtS+VpGR9ElGeG4ftff5noM8LMdO5gz12cKAn0HP6nha7Cuog0IC3rS9OpzMGWYlERWM4IrrG8EKB/9/y0fcqw9i+3sAjh1irWkKVguDdii1fg=="}, "2029-08": {"s": "V3Quvlf0jMUPJnT4H64c1g==", "i": "5gRQlnVZ+umDUS+F", "c": "riFSOVFSTdfRjWVTnXPg0+/rEpOT+gYFBSXiRXr+AyQbW7xr8nLkq0TaKE2DVXC2BNKurDRg+kgCl9o8/Zn4jIyzdxd2iDw25Z/SNf47pi5LYJwof+rHEUsKGcBWHUpQvoEeGx2yDk7k8Z6wEGtGkY8HgRiTlA=="}, "2029-09": {"s": "IhWI+5fwjTSWtUqKPUlGxA==", "i": "Pyrvdai4OugLWbkn", "c": "NuA5xdE7oWLlMNZCGRtRDQtWDn06LSLEw8PIuj30oXMYIm3SG8Eh4QC4lh+MxwKvveDbnf68Vn6MrVncwh5qZN96BBsVWp89ufQj0ub3Q1UxsTZ5XHb5pKLYJFaA7X8BhkVhpRicO3mrL4NRgFDR8rTmAf3Szg=="}, "2029-10": {"s": "3AatuCcqxPTwtYDCxAA2KA==", "i": "ZsWatkdFgQ779F7a", "c": "QS/oC6XBMvPXnT07c4PpjsWGJyJGA5eV9E53BRsThZX7gd27GDq41SL98MzM7f9aXPJAtPswKstewPBxxAv2z55OeZLMeWCEf04rmfWJGfX+U0VXPpw5GZxN3CqjRgJzthhnd9rH8k/dlvb/8HyYVo6r2EM0aw=="}, "2029-11": {"s": "J+KzSyQ4mTAHoSoTeRhE1Q==", "i": "ZvNof73RrYXwjozW", "c": "va/qw1QUlGVsoyDxWjPhOqYaD93pa1RlU+xWpfRNEjKGeA5Ib9KFmnaOreE+VS5kSEhkQBmuSrBnsuec6aQLyyGJrRjklRPeU4Xf/1svAVsaht0qUyk2fNt3umngAG5l6Y/lli0LGD08m1eEL4Frhm6WUeHVfg=="}}};
+const HOME_URL='https://danielsquartel-prog.github.io/meu-servico/';
+const APK_URL='https://github.com/danielsquartel-prog/meu-servico/releases/download/apk/MeuServico.apk';
+
+/* ============ utilidades ============ */
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+const pad2=n=>String(n).padStart(2,'0');
+const ymd=d=>d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate());
+const dOf=k=>new Date(k+'T12:00');
+const addD=(k,n)=>{const d=dOf(k);d.setDate(d.getDate()+n);return ymd(d)};
+const today=()=>ymd(new Date());
+const diffD=(a,b)=>Math.round((dOf(b)-dOf(a))/864e5);
+const MES=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+const SEM=['domingo','segunda','terça','quarta','quinta','sexta','sábado'];
+const SEMC=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
+const fmtL=k=>{const d=dOf(k);return `${SEM[d.getDay()]}, ${d.getDate()} de ${MES[d.getMonth()]}`};
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+const fmtC=k=>{const d=dOf(k);return `${SEMC[d.getDay()]} ${pad2(d.getDate())}/${pad2(d.getMonth()+1)}`};
+const fmtS=k=>{const d=dOf(k);return `${pad2(d.getDate())}/${pad2(d.getMonth()+1)}`};
+const b64e=b=>{let s='';const u=new Uint8Array(b);for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return btoa(s)};
+const b64d=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const vib=n=>{try{navigator.vibrate&&navigator.vibrate(n)}catch(e){}};
+const IS={
+  apk:/MeuServicoAPK/.test(navigator.userAgent),
+  ios:/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),
+  android:/Android/.test(navigator.userAgent),
+  inapp:/WhatsApp|Instagram|FBAN|FBAV|FB_IAB|Line\/|Telegram/i.test(navigator.userAgent),
+  standalone:()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true
+};
+const API=()=>IS.apk&&window.MSAPK?window.MSAPK:null;
+const I={
+  home:'<path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+  cal:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+  list:'<path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/>',
+  ppl:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5"/><circle cx="17" cy="9" r="2.6"/><path d="M16.5 14.6c2.6.2 4.4 2 5 4.9"/>',
+  cog:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
+  ref:'<path d="M21 12a9 9 0 1 1-2.6-6.4M21 4v5h-5"/>',
+  bell:'<path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10.3 21a1.9 1.9 0 0 0 3.4 0"/>',
+  info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/>',
+  warn:'<path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01"/>',
+  swap:'<path d="M7 4 3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"/>',
+  plus:'<path d="M12 5v14M5 12h14"/>',
+  share:'<path d="M12 3v12M8 7l4-4 4 4M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/>',
+  sq:'<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/>',
+  left:'<path d="m15 18-6-6 6-6"/>',right:'<path d="m9 18 6-6-6-6"/>',
+  dl:'<path d="M12 3v12m-4-4 4 4 4-4M5 21h14"/>',
+  x:'<path d="M18 6 6 18M6 6l12 12"/>',
+  shield:'<path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/>',
+  check:'<path d="m5 12 5 5 9-10"/>'
+};
+const ic=(n,c='')=>`<svg class="${c}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[n]||''}</svg>`;
+let tT;function toast(m,ms=3200){const t=$('#toast');t.innerHTML=m;t.classList.add('on');clearTimeout(tT);tT=setTimeout(()=>t.classList.remove('on'),ms)}
+
+/* ============ armazenamento cifrado no aparelho ============ */
+/* chave AES gerada no próprio aparelho, não exportável, guardada no IndexedDB; os dados ficam cifrados no localStorage */
+const LSK='ms.v1';let DK=null,S=null;
+function idbOpen(){return new Promise((ok,no)=>{const r=indexedDB.open('ms',1);r.onupgradeneeded=()=>r.result.createObjectStore('k');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)})}
+function idbReq(db,mode,fn){return new Promise((ok,no)=>{const t=db.transaction('k',mode).objectStore('k');const r=fn(t);r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)})}
+async function devKey(){
+  try{const db=await idbOpen();let k=await idbReq(db,'readonly',t=>t.get('dk'));
+    if(!k){k=await crypto.subtle.generateKey({name:'AES-GCM',length:256},false,['encrypt','decrypt']);await idbReq(db,'readwrite',t=>t.put(k,'dk'))}return k}
+  catch(e){/* sem IndexedDB (modo privado): chave fraca local */let r=localStorage.getItem('ms.k');if(!r){r=b64e(crypto.getRandomValues(new Uint8Array(32)));localStorage.setItem('ms.k',r)}
+    return crypto.subtle.importKey('raw',b64d(r),'AES-GCM',false,['encrypt','decrypt'])}}
+const NEW=()=>({v:1,cfg:null,mes:null,aceite:0,tut:0,eu:null,av:{entrou:1,mudou:1,troca:1,vesp:'18:00',dia:'06:30'},esc:{ts:null,map:{},err:null},cor:{},corTs:null,meus:[],rot:{},pes:[],trocas:{},alerts:[],snap:null,iosAviso:0,ultV:null});
+async function load(){DK=await devKey();const raw=localStorage.getItem(LSK);if(!raw)return NEW();
+  try{const u=b64d(raw);const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:u.slice(0,12)},DK,u.slice(12));return Object.assign(NEW(),JSON.parse(new TextDecoder().decode(pt)))}catch(e){return NEW()}}
+let svT=null;function save(){clearTimeout(svT);svT=setTimeout(flush,250)}
+async function flush(){clearTimeout(svT);if(!S||!DK)return;const iv=crypto.getRandomValues(new Uint8Array(12));
+  const ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},DK,new TextEncoder().encode(JSON.stringify(S)));const u=new Uint8Array(12+ct.byteLength);u.set(iv);u.set(new Uint8Array(ct),12);
+  try{localStorage.setItem(LSK,b64e(u))}catch(e){}}
+async function apagarTudo(){try{localStorage.removeItem(LSK);localStorage.removeItem('ms.k');const db=await idbOpen();await idbReq(db,'readwrite',t=>t.clear())}catch(e){}
+  try{const a=API();a&&a.limpar()}catch(e){}
+  try{const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)))}catch(e){}}
+
+/* ============ senha do mês (abre o endereço da planilha) ============ */
+const mesAtual=()=>today().slice(0,7);
+async function abrirPayload(pin){const km=await crypto.subtle.importKey('raw',new TextEncoder().encode(pin),'PBKDF2',false,['deriveKey']);
+  const E=PL.m[mesAtual()];if(!E)throw new Error('versão do app vencida');
+  const k=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b64d(E.s),iterations:PL.it,hash:'SHA-256'},km,{name:'AES-GCM',length:256},false,['decrypt']);
+  const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64d(E.i)},k,b64d(E.c));return JSON.parse(new TextDecoder().decode(pt))}
+
+/* ============ feriados e cor do dia ============ */
+function pascoa(y){const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),da=((h+l-7*m+114)%31)+1;return new Date(y,mo-1,da,12)}
+const FER_FIX={'01-01':'Confraternização Universal','04-21':'Tiradentes','05-01':'Dia do Trabalho','09-07':'Independência','10-12':'N. Sra. Aparecida','11-02':'Finados','11-15':'Proclamação da República','11-20':'Consciência Negra','12-25':'Natal'};
+const _fer={};function feriados(y){if(_fer[y])return _fer[y];const o={};Object.entries(FER_FIX).forEach(([k,v])=>o[y+'-'+k]=v);const P=pascoa(y);const ad=(n,t)=>{const d=new Date(P);d.setDate(d.getDate()+n);o[ymd(d)]=t};
+  ad(-48,'Carnaval');ad(-47,'Carnaval');ad(-2,'Sexta-feira Santa');ad(60,'Corpus Christi');return _fer[y]=o}
+/* prioridade: cor lida da planilha > fim de semana/feriado nacional */
+function cor(k){const c=S&&S.cor&&S.cor[k];const w=dOf(k).getDay();if(c==='v'||w===0||w===6)return 'v';if(c==='p')return 'p';return feriados(+k.slice(0,4))[k]?'v':'p'}
+const corNome=c=>c==='v'?'vermelha':'preta';
+const corPill=k=>{const c=cor(k);return `<span class="pill ${c==='v'?'p-v':'p-p'}">Escala ${corNome(c)}</span>`};
+
+/* ============ leitura da planilha ============ */
+const MESES=['janeiro','fevereiro','marco','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+const DIAS_SEM={'domingo':0,'2a feira':1,'3a feira':2,'4a feira':3,'5a feira':4,'6a feira':5,'sabado':6};
+const nz=s=>norm(String(s||'').replace(/°/g,'º')).replace(/º|ª/g,'a').replace(/\s+/g,' ').trim();
+function parseCSV(t){const R=[];let row=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}else if(c==='"')q=true;else if(c===','){row.push(f);f=''}else if(c==='\n'){row.push(f);R.push(row);row=[];f=''}else if(c!=='\r')f+=c}if(f||row.length){row.push(f);R.push(row)}return R}
+const MK={'🟢':'substituto (troca)','🔵':'puxado de serviço','🟡':'substituído (troca)','🟠':'substituído (troca)','🔴':'impedido'};
+const OUTM=new Set(['🟡','🟠','🔴']);
+const PG_RE=/^(Gen|Cel|TC|Ten Cel|Maj|Cap|1º Ten|2º Ten|Asp|S Ten|ST|1º Sgt|2º Sgt|3º Sgt|Cb|Sd|Cad)\.?\s+(.+?)(?:\s+-\s+(.+))?$/i;
+const OFSG=/^(gen|cel|tc|ten cel|maj|cap|1º ten|2º ten|asp|s ten|st|1º sgt|2º sgt|3º sgt)$/i;
+const isOS=p=>p&&OFSG.test(p.pg);
+const EMO=/[\u{1F300}-\u{1FAFF}☀-➿]/gu;
+function pessoa(s){const lines=String(s).replace(/°/g,'º').split(/\n/).map(x=>x.replace(EMO,'').trim()).filter(Boolean);
+  for(const l of lines){const m=l.match(PG_RE);if(m){let pg=m[1].replace(/\s+/g,' ');pg=pg.replace(/^(\d)º/,'$1º');return {pg,nome:m[2].replace(/\s+/g,' ').trim(),om:(m[3]||'').trim()}}}return null}
+const kp=p=>nz(p.pg+' '+p.nome);
+/* postos e graduações em ordem, para entender promoção */
+const RANK=['3a sgt','2a sgt','1a sgt','s ten','asp','2a ten','1a ten','cap','maj','tc','cel','gen'];
+const rk=pg=>{let n=nz(pg);if(n==='st')n='s ten';if(n==='ten cel')n='tc';return RANK.indexOf(n)};
+const PGNOME={'2a sgt':'2º Sargento','1a sgt':'1º Sargento','s ten':'Subtenente','1a ten':'1º Tenente','2a ten':'2º Tenente','cap':'Capitão','maj':'Major','tc':'Tenente-Coronel','cel':'Coronel','gen':'General'};
+const omEq=(a,b)=>{a=nz(a).replace(/\s/g,'');b=nz(b).replace(/\s/g,'');return !a||!b||a.startsWith(b.slice(0,4))||b.startsWith(a.slice(0,4))};
+const meuId=e=>{if(!S.eu||!isOS(e))return false;if(kp(e)===S.eu.id)return true;return (S.eu.pgs||[]).some(pg=>nz(pg+' '+S.eu.nome)===kp(e))};
+function hdrDates(mR,wR,dR,W){/* devolve [{c,end,k}] a partir das linhas de mês, dia da semana e número do dia */
+  const now=new Date();const st=[];for(let c=0;c<W;c++){if(MESES.includes(nz(mR[c]))&&(nz(wR[c]) in DIAS_SEM))st.push(c)}
+  const out=[];let lastD=null;
+  st.forEach((c,si)=>{const end=si<st.length-1?st[si+1]:Math.min(c+4,W);const mi=MESES.indexOf(nz(mR[c])),wd=DIAS_SEM[nz(wR[c])];
+    let dd=NaN;if(dR)for(let k=c;k<end&&isNaN(dd);k++){const v=parseInt(String(dR[k]||'').replace(/\D/g,''));if(v)dd=v}
+    /* ano: a sequência das colunas manda (sempre depois da anterior, o mais perto possível) */
+    const cands=dd?[-1,0,1].map(o=>new Date(now.getFullYear()+o,mi,dd,12)).filter(x=>x.getMonth()===mi&&x.getDay()===wd):[];
+    let date=null;if(lastD){const nx=new Date(lastD);nx.setDate(nx.getDate()+1);const ok=cands.filter(x=>x>lastD).sort((a,b)=>a-b);date=ok.length&&(ok[0]-lastD)<40*864e5?ok[0]:(nx.getMonth()===mi&&nx.getDay()===wd?nx:null)}
+    else if(cands.length)date=cands.sort((a,b)=>Math.abs(a-now)-Math.abs(b-now))[0];
+    if(!date)return;lastD=date;out.push({c,end,k:ymd(date)})});return out}
+function parsePlan(rows){
+  let mRow=-1,dRow=-1,wRow=-1;rows.forEach((r,i)=>{const c=f=>r.filter(f).length;
+    if(mRow<0&&c(x=>MESES.includes(nz(x)))>5)mRow=i;if(wRow<0&&c(x=>nz(x) in DIAS_SEM)>5)wRow=i;if(dRow<0&&i>Math.max(mRow,wRow)&&mRow>=0&&wRow>=0&&c(x=>/^\d{1,2}\s*[ºo]?$/.test(String(x).trim()))>5)dRow=i});
+  if(mRow<0||wRow<0)throw new Error('Não encontrei as linhas de mês e dia da semana');
+  let stRow=-1,trRow=-1;for(let i=0;i<Math.min(mRow,wRow);i++){const r=rows[i]||[];if(stRow<0&&r.filter(x=>/^(escala |bi assinado|permitindo|aberta)/i.test(String(x).trim())).length>5)stRow=i;if(trRow<0&&r.filter(x=>/^trocas autorizadas/i.test(String(x).trim())).length>5)trRow=i}
+  let lc=-1;for(let i=wRow+1;i<rows.length&&lc<0;i++){const k=rows[i].slice(0,40).findIndex(x=>/^oficial de dia/.test(nz(x)));if(k>=0)lc=k}
+  if(lc<0)throw new Error('Não encontrei a linha "Oficial de Dia"');
+  const lbl=[];let rLeg=-1;for(let i=wRow+1;i<rows.length;i++){const t=String((rows[i]||[])[lc]||'').trim();if(!t)continue;if(/^legendas?$/i.test(t)){rLeg=i;break}if(t.length>3&&/[a-z]{3}/i.test(t))lbl.push({r:i,t})}
+  if(rLeg<0)rLeg=rows.findIndex(r=>r.slice(0,40).some(x=>/^legendas?$/i.test(String(x).trim())));
+  const leg={};if(rLeg>=0)for(let i=rLeg+1;i<rows.length;i++){const r=rows[i]||[];for(let k=0;k<Math.min(r.length,40);k++){const s=String(r[k]||'').trim();if(/^[A-Z]\d?$/.test(s)){const d=r.slice(k+1,k+40).map(x=>String(x||'').trim()).find(Boolean);if(d&&!leg[s])leg[s]=d;break}}}
+  const W=Math.max(rows[mRow].length,rows[wRow].length);
+  const H=hdrDates(rows[mRow],rows[wRow],dRow>=0?rows[dRow]:null,W);const days={};
+  const first=(r,c,end)=>{if(r<0)return '';for(let j=c;j<end;j++){const s=String((rows[r]||[])[j]||'').trim();if(s&&s!=='-')return s}return ''};
+  H.forEach(({c,end,k})=>{
+    const g=[];lbl.forEach((L,li)=>{const rEnd=Math.min(li<lbl.length-1?lbl[li+1].r:L.r+3,L.r+3);const ents=[];let cod='';
+      for(let r=L.r;r<rEnd;r++){let mk='',p=null,txt='';for(let j=c;j<end;j++){const s=String((rows[r]||[])[j]||'').trim();if(!s)continue;const m=Object.keys(MK).find(e=>s.includes(e));if(m&&!mk)mk=m;const q=pessoa(s);if(q&&!p)p=q;else if(!q&&!txt&&s.replace(EMO,'').trim())txt=s.replace(EMO,'').trim()}
+        if(p){p.mk=mk;p.out=OUTM.has(mk)?1:0;ents.push(p)}else if(txt&&!cod)cod=txt}
+      const ins=ents.filter(p=>!p.out),outs=ents.filter(p=>p.out);
+      ins.forEach((p,i)=>{const o=outs[i]||outs[0];if(o){p.no=`${o.pg} ${o.nome}`;o.por=o.por||`${p.pg} ${p.nome}`}});
+      if(ents.length||(cod&&cod!=='-'))g.push({l:L.t,e:ents,cod:cod&&cod!=='-'?cod:'',cd:leg[cod]||''})});
+    days[k]={st:first(stRow,c,end),tr:first(trRow,c,end),g}});
+  if(!Object.keys(days).length)throw new Error('Nenhuma data reconhecida');return days}
+
+/* ============ cor do dia lida da planilha (exportação .xlsx) ============ */
+async function unzip(buf,want){const u=new Uint8Array(buf),dv=new DataView(buf);let e=u.length-22;while(e>=0&&dv.getUint32(e,true)!==0x06054b50)e--;if(e<0)throw new Error('zip');
+  const n=dv.getUint16(e+10,true);let p=dv.getUint32(e+16,true);const out={};const td=new TextDecoder();
+  for(let i=0;i<n;i++){const meth=dv.getUint16(p+10,true),cs=dv.getUint32(p+20,true),nl=dv.getUint16(p+28,true),xl=dv.getUint16(p+30,true),cl=dv.getUint16(p+32,true),lo=dv.getUint32(p+42,true);const name=td.decode(u.subarray(p+46,p+46+nl));p+=46+nl+xl+cl;
+    if(!want(name))continue;const ln=dv.getUint16(lo+26,true),lx=dv.getUint16(lo+28,true);const data=u.subarray(lo+30+ln+lx,lo+30+ln+lx+cs);
+    if(meth===0)out[name]=td.decode(data);else{const s=new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw'));out[name]=await new Response(s).text()}}return out}
+const colIdx=r=>{let n=0;for(const ch of r.replace(/\d+/g,''))n=n*26+ch.charCodeAt(0)-64;return n-1};
+const xun=s=>s.replace(/&#(x?)([0-9a-fA-F]+);/g,(m,x,n)=>String.fromCodePoint(parseInt(n,x?16:10))).replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&apos;/g,"'").replace(/&amp;/g,'&');
+function xlsxCores(F,aba){
+  const wb=F['xl/workbook.xml']||'';const rels=F['xl/_rels/workbook.xml.rels']||'';
+  let rid=null;for(const m of wb.matchAll(/<sheet\b[^>]*>/g)){const nm=(m[0].match(/name="([^"]*)"/)||[])[1];if(nm&&nz(xun(nm))===nz(aba)){rid=(m[0].match(/r:id="([^"]*)"/)||[])[1]}}
+  if(!rid)throw new Error('aba não encontrada no xlsx');
+  const tg=(rels.match(new RegExp('<Relationship[^>]*Id="'+rid+'"[^>]*>'))||[''])[0].match(/Target="([^"]*)"/)[1];
+  const path='xl/'+tg.replace(/^\/?xl\//,'').replace(/^\//,'');const sh=F[path];if(!sh)throw new Error('folha não encontrada');
+  const ss=[];for(const m of (F['xl/sharedStrings.xml']||'').matchAll(/<si>([\s\S]*?)<\/si>/g))ss.push(xun([...m[1].matchAll(/<t[^>]*>([\s\S]*?)<\/t>/g)].map(x=>x[1]).join('')));
+  const st=F['xl/styles.xml']||'';const fills=[...((st.match(/<fills[^>]*>([\s\S]*?)<\/fills>/)||[,''])[1]).matchAll(/<fill>([\s\S]*?)<\/fill>/g)].map(m=>{const c=(m[1].match(/fgColor[^>]*rgb="([0-9A-Fa-f]{6,8})"/)||[])[1];return c?c.slice(-6):null});
+  const xfs=[...((st.match(/<cellXfs[^>]*>([\s\S]*?)<\/cellXfs>/)||[,''])[1]).matchAll(/<xf\b[^>]*>/g)].map(m=>+((m[0].match(/fillId="(\d+)"/)||[])[1]||0));
+  const cut=sh.search(/<row [^>]*r="(1[6-9]|[2-9]\d|\d{3,})"/);const head=cut>0?sh.slice(0,cut):sh.slice(0,4e6);
+  const rows={};for(const m of head.matchAll(/<row [^>]*r="(\d+)"[^>]*>([\s\S]*?)<\/row>/g)){const R={},S2={};for(const c of m[2].matchAll(/<c r="([A-Z]+)\d+"([^>]*?)(?:\/>|>([\s\S]*?)<\/c>)/g)){const i=colIdx(c[1]);const a=c[2]||'';const sI=+((a.match(/ s="(\d+)"/)||[])[1]||0);S2[i]=sI;const body=c[3]||'';const v=(body.match(/<v>([\s\S]*?)<\/v>/)||[])[1];let val='';if(/t="s"/.test(a))val=ss[+v]||'';else if(/t="inlineStr"/.test(a))val=xun((body.match(/<t[^>]*>([\s\S]*?)<\/t>/)||[])[1]||'');else val=v!=null?xun(v):'';R[i]=val}rows[m[1]]={v:R,s:S2}}
+  const arr=o=>{const a=[];for(const i in o)a[+i]=o[i];return a};const keys=Object.keys(rows).sort((a,b)=>a-b);
+  let mR=null,wR=null,dR=null,wS=null,dS=null;for(const k of keys){const a=arr(rows[k].v);const c=f=>a.filter(f).length;
+    if(!mR&&c(x=>MESES.includes(nz(x)))>5)mR=a;else if(!wR&&c(x=>nz(x) in DIAS_SEM)>5){wR=a;wS=rows[k].s}else if(mR&&wR&&!dR&&c(x=>/^\d{1,2}\s*[ºo]?$/.test(String(x).trim()))>5){dR=a;dS=rows[k].s}}
+  if(!mR||!wR)throw new Error('cabeçalho não achado no xlsx');
+  const W=Math.max(mR.length,wR.length);const H=hdrDates(mR,wR,dR,W);const red=hex=>{if(!hex)return false;const r=parseInt(hex.slice(0,2),16),g=parseInt(hex.slice(2,4),16),b=parseInt(hex.slice(4,6),16);return r>170&&g<110&&b<110};
+  const out={};H.forEach(({c,end,k})=>{let v=false;for(let j=c;j<end&&!v;j++){const f1=fills[xfs[wS[j]]],f2=dS?fills[xfs[dS[j]]]:null;if(red(f1)||red(f2))v=true}out[k]=v?'v':'p'});return out}
+async function baixarBin(url){const a=API();
+  if(a&&a.baixarB64){return new Promise((ok,no)=>{const cb='__b'+Date.now();window[cb]=(b64,err)=>{delete window[cb];if(err||!b64)no(new Error(err||'falha'));else{const u=b64d(b64);ok(u.buffer)}};a.baixarB64(url,cb)})}
+  const r=await fetch(url,{cache:'no-store',credentials:'omit'});if(!r.ok)throw new Error('HTTP '+r.status);return r.arrayBuffer()}
+async function lerCores(force){if(!S.cfg)return;const age=S.corTs?Date.now()-new Date(S.corTs):1e12;if(!force&&age<20*3600e3)return;
+  try{if(typeof DecompressionStream==='undefined')throw new Error('sem suporte');const buf=await baixarBin(`https://docs.google.com/spreadsheets/d/${S.cfg.id}/export?format=xlsx`);
+    const F=await unzip(buf,n=>/^xl\/(workbook\.xml|_rels\/workbook\.xml\.rels|sharedStrings\.xml|styles\.xml|worksheets\/sheet\d+\.xml)$/.test(n));
+    const c=xlsxCores(F,S.cfg.aba);const keep={};const lo=addD(today(),-400);for(const k in c)if(k>=lo)keep[k]=c[k];S.cor=keep;S.corTs=new Date().toISOString();S.corErr=null;calcEst();save();apkSync();rerender()}
+  catch(e){S.corErr=String(e.message||e);S.corTs=new Date().toISOString();save()}}
+
+/* ============ baixar a escala, guardar só o necessário, avisar mudanças ============ */
+async function baixarCSV(){const c=S.cfg,ab=c.aba.normalize('NFC'),b=`https://docs.google.com/spreadsheets/d/${c.id}`;
+  const U=[`${b}/gviz/tq?tqx=out:csv&headers=0&sheet=${encodeURIComponent(ab)}&t=${Date.now()}`,`${b}/gviz/tq?tqx=out:csv&headers=0&tq=${encodeURIComponent('select *')}&sheet=${encodeURIComponent(ab)}&t=${Date.now()}`];
+  if(c.gid!=null)U.unshift(`${b}/export?format=csv&gid=${c.gid}`);let last=null;
+  for(const u of U){try{const r=await fetch(u,{cache:'no-store',credentials:'omit'});if(!r.ok)throw new Error('HTTP '+r.status);const t=await r.text();
+    if(/<html/i.test(t.slice(0,300)))throw new Error('A planilha pediu login');const d=parsePlan(parseCSV(t));return d}catch(e){last=e}}throw last}
+let busy=false;
+async function atualizar(manual){if(busy||!S.cfg)return;busy=true;rerenderUpd();
+  try{const days=await baixarCSV();processar(days);S.esc.ts=new Date().toISOString();S.esc.err=null;save();apkSync();if(manual)toast('Escala atualizada')}
+  catch(e){S.esc.err=String(e.message||e);save();if(manual)toast('Não consegui ler a planilha agora. Mostrando a última leitura.',5000)}
+  busy=false;rerender();lerCores(false)}
+function processar(days){const t=today(),lo=addD(t,-3),hi=addD(t,60);
+  /* lista de oficiais e sargentos (para "Quem sou eu" e trocas) */
+  const P={};const lim=addD(t,-200);for(const k in days){if(k<lim)continue;for(const g of days[k].g)for(const e of g.e){if(!isOS(e))continue;const id=kp(e);const x=P[id]||(P[id]={pg:e.pg,nome:e.nome,om:e.om,f:{},n:0});x.f[g.l]=(x.f[g.l]||0)+1;x.n++;if(e.om)x.om=e.om}}
+  S.pes=Object.values(P).map(x=>({pg:x.pg,nome:x.nome,om:x.om,f:Object.entries(x.f).sort((a,b)=>b[1]-a[1])[0][0]}));
+  /* escala guardada: 3 dias para trás e 60 para frente; cabos e soldados sem nome */
+  const map={};for(const k in days){if(k<lo||k>hi)continue;const d=days[k];map[k]={st:d.st,tr:d.tr,g:d.g.map(g=>({l:g.l,cod:g.cod,cd:g.cd,e:g.e.map(e=>isOS(e)?{pg:e.pg,nome:e.nome,om:e.om,mk:e.mk,out:e.out,no:e.no,por:e.por}:{pg:e.pg,om:e.om,mk:e.mk,out:e.out})}))}}
+  S.esc.map=map;S.esc.fim=Object.keys(days).filter(k=>days[k].g.some(g=>g.e.length)).sort().pop()||t;
+  if(S.eu){promocao(days);extrairMeus(days)}}
+/* promoção: o mesmo nome aparece com posto/graduação acima (no mesmo dia em que eu estava escalado, ou depois do meu último serviço no posto antigo) */
+function promocao(days){const eu=S.eu,nm=nz(eu.nome),r0=rk(eu.pg);if(r0<0)return;const t=today();let novo=null;
+  const old=k=>(days[k].g||[]).some(g=>g.e.some(e=>kp(e)===eu.id));
+  const alto=e=>isOS(e)&&nz(e.nome)===nm&&rk(e.pg)>r0&&rk(e.pg)<=r0+2&&omEq(e.om,eu.om);
+  /* 1) no mesmo dia e função em que eu estava, agora está o mesmo nome com posto acima */
+  for(const m of S.meus){if(m.k<t||m.out||!days[m.k])continue;const g=days[m.k].g.find(x=>x.l===m.l);const e=g&&g.e.find(alto);if(e&&!old(m.k)){novo={k:m.k,pg:e.pg,om:e.om};break}}
+  /* 2) o nome com posto acima só aparece depois do meu último serviço no posto antigo */
+  if(!novo){let first=null,lastOld=null,ent=null;for(const k of Object.keys(days).sort()){if(old(k))lastOld=k;for(const g of days[k].g)for(const e of g.e)if(alto(e)&&!first){first=k;ent=e}}
+    if(first&&first>=addD(t,-45)&&(!lastOld||first>lastOld))novo={k:first,pg:ent.pg,om:ent.om}}
+  if(!novo)return;
+  eu.pgs=[...(eu.pgs||[]),eu.pg];eu.pg=novo.pg;eu.id=nz(novo.pg+' '+eu.nome);if(novo.om)eu.om=novo.om;eu.promo=novo.k;
+  const txt=`🎖 Parabéns pela promoção a ${PGNOME[nz(novo.pg)]||novo.pg}! O app já passou a acompanhar você como ${novo.pg} ${eu.nome}.`;
+  S.alerts.unshift({t:'promo',k:novo.k,txt,ts:Date.now()});notificar('🎖 Parabéns pela promoção!',txt);if(IS.apk){try{API().notificar('🎖 Parabéns pela promoção!',txt)}catch(e){}}wm()}
+function extrairMeus(days){const me=S.eu.id,t=today();const M=[];const R={};
+  for(const k of Object.keys(days).sort()){for(const g of days[k].g){for(const e of g.e){if(meuId(e))M.push({k,l:g.l,out:e.out,mk:e.mk,no:e.no||'',por:e.por||''})}}}
+  const myL=new Set(M.map(m=>m.l));const lo=addD(t,-240);
+  for(const k in days){if(k<lo)continue;for(const g of days[k].g){if(!myL.has(g.l))continue;const ins=g.e.filter(e=>!e.out);if(!ins.length)continue;(R[g.l]||(R[g.l]=[])).push([k,hsh(kp(ins[0]))])}}
+  for(const l in R)R[l].sort((a,b)=>a[0]<b[0]?-1:1);
+  const prev=S.meus;S.meus=M;S.rot=R;calcEst();comparar(prev,M)}
+const hsh=s=>{let h=5381;for(const c of s)h=((h<<5)+h+c.charCodeAt(0))|0;return h&0xffff};
+function comparar(prev,cur){const t=today();const P={},C={};prev.filter(m=>m.k>=t).forEach(m=>P[m.k]=m);cur.filter(m=>m.k>=t).forEach(m=>C[m.k]=m);
+  if(S.snap===null){S.snap=1;return}/* primeira leitura: só guarda o retrato */
+  const av=[];
+  for(const k in C){const c=C[k],p=P[k];
+    if(!c.out&&p&&!p.out&&p.l===c.l)continue;
+    if(!c.out&&(!p||p.out)){av.push({t:'entrou',k,txt:c.mk==='🔵'?`Você foi puxado de serviço: ${c.l}, ${fmtL(k)}.`:c.mk==='🟢'?`Você entrou por troca: ${c.l}, ${fmtL(k)}${c.no?' (no lugar do '+c.no+')':''}.`:`Você está na previsão: ${c.l}, ${fmtL(k)} (escala ${corNome(cor(k))}).`})}
+    else if(c.out&&p&&!p.out){av.push({t:'troca',k,txt:c.mk==='🔴'?`Você consta como impedido em ${fmtL(k)}.`:`Seu serviço de ${fmtL(k)} foi trocado.${c.por?' No seu lugar: '+c.por+'.':''}`})}
+    else if(p&&!c.out&&!p.out&&p.l!==c.l){av.push({t:'mudou',k,txt:`Seu serviço de ${fmtL(k)} mudou: agora ${c.l}.`})}}
+  for(const k in P){if(!C[k]&&!P[k].out){const near=Object.keys(C).find(x=>!C[x].out&&Math.abs(diffD(k,x))<=10&&!P[x]);av.push({t:'mudou',k,txt:near?`Seu serviço mudou de ${fmtS(k)} para ${fmtL(near)}.`:`Seu serviço de ${fmtL(k)} saiu da previsão.`})}}
+  /* trocas aguardando */
+  for(const k in S.trocas){const tr=S.trocas[k];if(tr.st!=='ag')continue;const c=C[k];
+    if(tr.tipo==='sai'&&(!c||c.out)){tr.st='ok';if(!av.find(a=>a.k===k&&a.t==='troca'))av.push({t:'troca',k,txt:`Seu serviço de ${fmtL(k)} foi trocado.${c&&c.por?' No seu lugar: '+c.por+'.':''}`})}
+    else if(tr.tipo==='entra'&&c&&!c.out){tr.st='ok'}}
+  const filt=av.filter(a=>(a.t==='entrou'&&S.av.entrou)||(a.t==='mudou'&&S.av.mudou)||(a.t==='troca'&&S.av.troca));
+  filt.forEach(a=>{a.txt+=' Confirme no Boletim Interno.';a.ts=Date.now();S.alerts.unshift(a);notificar(a.t==='troca'?'🔄 Troca de serviço':a.t==='mudou'?'Mudança na escala':'📅 Você está na escala',a.txt)});
+  S.alerts=S.alerts.slice(0,30)}
+function verifTrocasAtrasadas(){const t=today();for(const k in S.trocas){const tr=S.trocas[k];if(tr.st==='ag'&&!tr.lemb&&k>=t&&diffD(t,k)<=2){tr.lemb=1;const txt=`Sua troca de ${fmtL(k)} ainda não aparece na escala. Confirme no Boletim Interno.`;S.alerts.unshift({t:'troca',k,txt,ts:Date.now()});notificar('⏳ Troca ainda não apareceu',txt)}
+  if(k<addD(t,-2))delete S.trocas[k]}save()}
+async function notificar(tit,body){if(IS.apk)return;/* no APK quem avisa é o próprio Android, em segundo plano */
+  try{if('Notification' in window&&Notification.permission==='granted'){const r=await navigator.serviceWorker.getRegistration();if(r)r.showNotification(tit,{body,icon:'icon-192.png',badge:'icon-192.png',tag:'ms'+Date.now()});else new Notification(tit,{body})}}catch(e){}}
+
+/* ============ previsão (estimativa) do próximo serviço ============ */
+function cdays(from,n,c){/* avança n dias da cor c a partir de "from" (exclusivo) */let k=from,i=0;while(i<n){k=addD(k,1);if(cor(k)===c)i++}return k}
+function cdiff(a,b,c){let n=0,k=a;while(k<b){k=addD(k,1);if(cor(k)===c)n++}return n}
+function calcEst(){if(!S.eu)return;const t=today();const fim=S.esc.fim||t;const res={p:null,v:null};
+  const byL={};S.meus.filter(m=>!m.out&&(!S.eu.promo||m.k>=addD(S.eu.promo,-1))).forEach(m=>{const c=cor(m.k);((byL[m.l]||(byL[m.l]={p:[],v:[]}))[c]).push(m.k)});
+  for(const L in byL)for(const c of ['p','v']){const mine=byL[L][c].sort();if(!mine.length)continue;const last=mine[mine.length-1];if(diffD(last,t)>200)continue;
+    const iv=[];for(let i=1;i<mine.length;i++)iv.push(cdiff(mine[i-1],mine[i],c));const rec=iv.slice(-8).sort((a,b)=>a-b);let m,sp,base;
+    const rot=(S.rot[L]||[]).filter(([k])=>cor(k)===c&&k>=addD(fim,-120));const N=new Set(rot.map(x=>x[1])).size;
+    if(rec.length>=2){m=rec[Math.floor(rec.length/2)];const q1=rec[Math.floor(rec.length/4)],q3=rec[Math.floor(rec.length*3/4)];sp=Math.max(1,Math.round((q3-q1)/2));base='intervalo'}
+    else if(N>=2){m=N;sp=Math.max(1,Math.round(N*.2));base='rodízio'}else continue;
+    let cand=cdays(last,m,c);let lo=cdays(last,Math.max(1,m-sp),c),hi=cdays(last,m+sp,c);
+    if(hi<=fim){/* a janela já passou pela escala publicada sem você: fica logo depois do fim da previsão */lo=cdays(fim,1,c);hi=cdays(fim,sp*2+1,c);cand=lo}
+    else if(lo<=fim)lo=cdays(fim,1,c);
+    const conf=rec.length>=5&&sp<=Math.max(1,m*.25)?'alta':rec.length>=2||N>=3?'média':'baixa';
+    const incerta=last<t&&diffD(last,t)>m*2.2*(c==='p'?1.45:3.5);
+    const e={L,c,lo,hi,cand,conf,n:mine.length,base,incerta,last};
+    if(!res[c]||e.lo<res[c].lo)res[c]=e}
+  S.est=res}
+
+/* ============ proteção: marca d'água, ocultar ao sair, desligar remoto ============ */
+function wm(){let w=$('#wm');if(!w){w=document.createElement('div');w.id='wm';w.setAttribute('aria-hidden','true');document.body.insertBefore(w,$('#app'))}
+  const n=S&&S.eu?`${S.eu.pg} ${S.eu.nome}`:'Meu Serviço';const d=new Date().toLocaleDateString('pt-BR');let h='';for(let y=-1;y<14;y++)for(let x=-1;x<5;x++)h+=`<span style="left:${x*190+(y%2)*95}px;top:${y*90}px">${esc(n)} · ${d}</span>`;w.innerHTML=h}
+document.addEventListener('visibilitychange',()=>{document.documentElement.classList.toggle('hid',document.hidden);if(document.hidden)flush();else if(S&&S.cfg&&ready){checarMes();tick()}});
+window.addEventListener('pagehide',()=>flush());
+document.addEventListener('contextmenu',e=>{if(!e.target.closest('input'))e.preventDefault()});
+document.addEventListener('keyup',e=>{if(e.key==='PrintScreen'){try{navigator.clipboard.writeText('')}catch(x){}toast('Print não é permitido. Use a planilha oficial.')}});
+async function checarControle(){try{const r=await fetch('ctl.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const c=await r.json();
+  if(c&&c.on===false){await apagarTudo();S=null;telaDesativado(c.msg)}}catch(e){}}
+function telaDesativado(msg){$('#app').hidden=true;$('#scr').innerHTML=`<div class="full"><div class="glass box" style="text-align:center"><div style="font-size:2.4rem">⛔</div><h2>App desativado</h2><p>${esc(msg||'Este aplicativo foi desativado pelo responsável. Os dados deste aparelho foram apagados.')}</p></div></div>`}
+
+/* ============ ponte com o APK (avisos em segundo plano) ============ */
+function apkSync(){const a=API();if(!a||!S||!S.cfg||!S.eu)return;try{
+  const red=Object.keys(S.cor||{}).filter(k=>S.cor[k]==='v'&&k>=addD(today(),-1));
+  const tr={};for(const k in S.trocas)if(S.trocas[k].st==='ag')tr[k]=S.trocas[k].tipo;
+  a.config(JSON.stringify({id:S.cfg.id,aba:S.cfg.aba,gid:S.cfg.gid??null,pg:S.eu.pg,nome:S.eu.nome,av:S.av,red,trocas:tr,ctl:new URL('ctl.json',location.href).href}))}catch(e){}}
+
+/* ============ telas de entrada ============ */
+function scr(h){$('#app').hidden=true;$('#scr').innerHTML=`<div class="full">${h}</div>`}
+function semScr(){$('#scr').innerHTML='';$('#app').hidden=false}
+function fluxo(){/* decide o que mostrar ao abrir */
+  if(IS.ios&&!IS.standalone()&&!S.iosNav)return telaIOS();
+  if(!S.aceite)return telaAceite();
+  if(!S.cfg||S.mes!==mesAtual())return telaSenha();
+  if(!S.eu)return telaQuem();
+  abrirApp()}
+function telaIOS(){const link=HOME_URL;
+  if(IS.inapp){scr(`<div class="glass box"><h2>Abra no Safari</h2><p>O WhatsApp abriu o link dentro dele. Para instalar o Meu Serviço no iPhone, abra no <b>Safari</b>:</p>
+    <div class="step"><b class="n">1</b><span>Toque nos <b>três pontinhos</b> ou no ícone da bússola e escolha <b>"Abrir no Safari"</b>.</span></div>
+    <div class="step"><b class="n">2</b><span>Ou copie o link abaixo e cole na barra do Safari.</span></div>
+    <button class="btn pri" id="cp">${ic('share')}Copiar o link</button></div>`);$('#cp').onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(link).then(()=>toast('Link copiado. Cole no Safari.'))};return}
+  scr(`<div class="glass box"><h2>Instale no iPhone</h2><p>São 4 passos, uma vez só:</p>
+   <div class="step"><b class="n">1</b><span>Confira que está no <b>Safari</b> (não funciona pelo Chrome nem dentro do WhatsApp).</span></div>
+   <div class="step"><b class="n">2</b><span>Toque em <b>Compartilhar</b> <span class="ios-ic">${ic('share')}</span> na barra de baixo.</span></div>
+   <div class="step"><b class="n">3</b><span>Role e toque em <b>"Adicionar à Tela de Início"</b> <span class="ios-ic">${ic('sq')}</span>, depois em <b>Adicionar</b>.</span></div>
+   <div class="step"><b class="n">4</b><span>Abra o <b>Meu Serviço</b> pelo ícone novo na tela do iPhone.</span></div>
+   <div class="infobox">${ic('info')}<span>No iPhone, o app confere a escala <b>quando você abre</b>. Abra 1 vez por dia. Use "Pôr na agenda" para ter lembretes.</span></div>
+   <button class="btn" id="nav" style="opacity:.8">Usar no navegador mesmo</button></div>`);
+  $('#nav').onclick=()=>{S.iosNav=1;save();fluxo()}}
+function telaAceite(){scr(`<div class="glass box"><div class="crest"><img src="logo.png" alt=""></div><h2 style="text-align:center">Antes de começar</h2>
+  <label class="chk"><input type="checkbox" id="a1"><span><b>Este app é apenas uma previsão da escala.</b> A conferência final é sempre o <b>Boletim Interno</b>.</span></label>
+  <label class="chk"><input type="checkbox" id="a2"><span><b>Print e gravação de tela não são permitidos.</b> Para compartilhar a escala, use a planilha oficial.</span></label>
+  <label class="chk"><input type="checkbox" id="a3"><span>Os dados ficam <b>só neste aparelho</b>, cifrados. O app apenas lê a planilha e não envia nada a ninguém.</span></label>
+  <button class="btn pri" id="ok" disabled>Entendi</button></div>`);
+  const chk=()=>{$('#ok').disabled=!['a1','a2','a3'].every(i=>$('#'+i).checked)};$$('.chk input').forEach(i=>i.onchange=chk);
+  $('#ok').onclick=()=>{S.aceite=1;save();fluxo()}}
+let pinBuf='',pinErr=0,pinBloq=0;
+function telaSenha(){const venc=S.cfg&&S.mes!==mesAtual();pinBuf='';
+  scr(`<div class="glass box" style="text-align:center"><div class="crest"><img src="logo.png" alt=""></div><h2>${venc?'Senha do mês':'Senha de acesso'}</h2>
+   <p class="small">${venc?'A senha é pedida uma vez por mês. Os avisos continuam chegando.':'Digite a senha de 4 dígitos do mês, recebida do responsável.'}</p>
+   <div class="dots" id="dots">${'<i></i>'.repeat(4)}</div><div class="pad" id="pad">${[1,2,3,4,5,6,7,8,9,'',0,'⌫'].map(n=>n===''?'<span></span>':`<button data-n="${n}">${n}</button>`).join('')}</div><p class="small mut" id="pm">&nbsp;</p></div>`);
+  $$('#pad button').forEach(b=>b.onclick=()=>pinTecla(b.dataset.n))}
+document.addEventListener('keydown',e=>{if($('#pad')&&/^[0-9]$/.test(e.key))pinTecla(e.key);else if($('#pad')&&e.key==='Backspace')pinTecla('⌫')});
+async function pinTecla(n){if(Date.now()<pinBloq)return;vib(6);if(n==='⌫')pinBuf=pinBuf.slice(0,-1);else if(pinBuf.length<4)pinBuf+=n;
+  $$('#dots i').forEach((d,i)=>d.classList.toggle('f',i<pinBuf.length));if(pinBuf.length<4)return;
+  const p=pinBuf;pinBuf='';try{const cfg=await abrirPayload(p);S.cfg=cfg;S.mes=mesAtual();pinErr=0;save();
+    if(!S.esc.ts){scr(`<div class="glass box" style="text-align:center"><div class="spin" style="width:28px;height:28px;margin:0 auto"></div><p>Lendo a planilha da escala…</p></div>`);await atualizar(false)}
+    fluxo()}
+  catch(e){pinErr++;vib([40,40,40]);const b=$('.box');b&&(b.classList.remove('shake'),void b.offsetWidth,b.classList.add('shake'));$$('#dots i').forEach(d=>d.classList.remove('f'));
+    if(pinErr>=5){pinBloq=Date.now()+30000;pinErr=0;$('#pm').textContent='Muitas tentativas. Aguarde 30 segundos.'}else $('#pm').textContent='Senha incorreta.'}}
+function telaQuem(edit){const L=S.pes.slice().sort((a,b)=>a.f<b.f?-1:a.f>b.f?1:a.nome<b.nome?-1:1);
+  if(!L.length){scr(`<div class="glass box"><h2>Quem é você?</h2><div class="warnbox">${ic('warn')}<span>Não consegui ler a planilha agora${S.esc.err?' ('+esc(S.esc.err)+')':''}. Verifique a internet (o Wi-Fi do quartel pode bloquear o Google) e tente de novo.</span></div><button class="btn pri" id="tn">${ic('ref')}Tentar de novo</button></div>`);
+    $('#tn').onclick=async()=>{$('#tn').disabled=true;await atualizar(true);telaQuem(edit)};return}
+  scr(`<div class="glass box"><h2>Quem é você?</h2><p class="small">Escolha seu nome como está na planilha. Os avisos e a previsão serão sobre você.</p>
+   <input class="in" id="q" placeholder="Buscar por nome de guerra" autocomplete="off"><div class="list" id="ql"></div>
+   ${edit?'<button class="btn" id="cc">Cancelar</button>':''}</div>`);
+  const draw=()=>{const q=nz($('#q').value);let last='';$('#ql').innerHTML=L.filter(p=>!q||nz(p.pg+' '+p.nome+' '+p.om).includes(q)).map(p=>{const gh=p.f!==last?`<div class="grp">${esc(p.f)}</div>`:'';last=p.f;return gh+`<button data-id="${esc(kp(p))}"><span class="grow"><b>${esc(p.pg)} ${esc(p.nome)}</b><br><small class="mut">${esc(p.om)}</small></span>${ic('right')}</button>`}).join('')||'<p class="mut small" style="padding:14px">Nenhum nome encontrado.</p>';
+    $$('#ql button').forEach(b=>b.onclick=()=>{const p=L.find(x=>kp(x)===b.dataset.id);confirmQuem(p,edit)})};
+  $('#q').oninput=draw;draw();edit&&($('#cc').onclick=()=>{semScr();render()})}
+function confirmQuem(p,edit){sheet(`<h3>Confirma?</h3><p style="font-size:1.15rem;margin-bottom:6px"><b>${esc(p.pg)} ${esc(p.nome)}</b></p><p class="mut small" style="margin-bottom:14px">${esc(p.om)} · ${esc(p.f)}</p>
+  <div class="btns"><button class="btn pri" id="sim" style="flex:1">Sou eu</button><button class="btn" id="nao">Voltar</button></div>`,d=>{
+  $('#nao',d).onclick=closeSheet;$('#sim',d).onclick=async()=>{closeSheet();S.eu={pg:p.pg,nome:p.nome,om:p.om,id:kp(p)};S.meus=[];S.snap=null;S.trocas={};S.alerts=[];save();wm();
+    scr(`<div class="glass box" style="text-align:center"><div class="spin" style="width:28px;height:28px;margin:0 auto"></div><p>Montando sua escala…</p></div>`);await atualizar(false);
+    if(!IS.apk&&'Notification' in window&&Notification.permission==='default'&&!IS.ios){try{await Notification.requestPermission()}catch(e){}}
+    fluxo();if(!S.tut)setTimeout(tutorial,500)}})}
+function checarMes(){if(S&&S.cfg&&S.mes!==mesAtual()&&!$('#pad')){telaSenha()}}
+
+/* ============ app principal ============ */
+let ready=false,tab='inicio',calM=null,diaSel=null;
+const TABS=[['inicio','Início','home'],['cal','Calendário','cal'],['minha','Minha escala','list'],['dia','Escala do dia','ppl'],['aj','Ajustes','cog']];
+function abrirApp(){semScr();ready=true;wm();
+  $('#app').innerHTML=`<header class="top"><div class="grow"><div class="ttl">Meu Serviço</div><h1 id="h1">Início</h1><div class="idt" id="idt"></div></div><button class="icb glass" id="rf" aria-label="Atualizar">${ic('ref')}</button></header>
+   <main id="view"></main><nav class="tabs glass" id="tabs">${TABS.map(([k,l,i])=>`<button data-t="${k}" class="${k===tab?'on':''}">${ic(i)}<span>${l}</span></button>`).join('')}</nav>`;
+  $$('#tabs button').forEach(b=>b.onclick=()=>{vib(6);irTab(b.dataset.t)});$('#rf').onclick=()=>{vib(8);atualizar(true)};ptr();render()}
+function irTab(t,x){tab=t;if(x)Object.assign(window,x);$$('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));$('#view').scrollTop=0;render()}
+function rerender(){if(ready&&!$('#app').hidden&&!$('dialog[open]'))render()}
+function rerenderUpd(){const u=$('#upd');if(u)u.innerHTML=updTxt()}
+function render(){if(!ready||!S)return;const it=$('#idt');if(it&&S.eu)it.textContent=`${S.eu.pg} ${S.eu.nome} · uso pessoal · ${new Date().toLocaleDateString('pt-BR')}`;const V={inicio:vInicio,cal:vCal,minha:vMinha,dia:vDia,aj:vAj}[tab];$('#h1').textContent=TABS.find(x=>x[0]===tab)[1];$('#view').innerHTML=`<div class="ptr" id="ptr">Solte para atualizar</div><div class="wrap">${V()}</div>`;bind()}
+function updTxt(){const e=S.esc;if(busy)return `<span class="spin"></span> atualizando…`;if(!e.ts)return 'ainda sem leitura';const m=Math.round((Date.now()-new Date(e.ts))/60000);
+  const t=m<1?'agora':m<60?`há ${m} min`:m<1440?`há ${Math.round(m/60)} h`:`em ${new Date(e.ts).toLocaleDateString('pt-BR')}`;return (e.err?'⚠ sem conexão com a planilha · ':'')+'atualizado '+t}
+const FOOT=`<div class="foot"><b>Previsão da escala.</b> Confira sempre no <b>Boletim Interno</b>.<div class="upd" id="upd" style="margin-top:4px">${'{U}'}</div></div>`;
+const foot=()=>FOOT.replace('{U}',updTxt());
+const proximos=()=>S.meus.filter(m=>m.k>=today()).sort((a,b)=>a.k<b.k?-1:1);
+function diaInfo(k){return (S.esc.map||{})[k]||null}
+function stPill(k){const d=diaInfo(k);if(!d||!d.st)return '';const s=nz(d.st);const cl=/bi assinado/.test(s)?'p-ok':/fechada/.test(s)?'p-w':'p-i';return `<span class="pill ${cl}">${esc(d.st)}</span>`}
+function trocaInfo(k){const tr=S.trocas[k];if(!tr)return '';if(tr.st==='ag')return `<div class="warnbox" style="margin-top:10px">${ic('swap')}<span><b>⏳ Aguardando atualização da escala.</b> ${tr.tipo==='sai'?'Você informou que pediu troca'+(tr.com?' com '+esc(tr.com):''):'Você informou que vai cobrir'+(tr.com?' o '+esc(tr.com):'')+' neste dia'}. Isto não é um pedido de troca: só vale quando sair no Boletim Interno.</span></div>`;return ''}
+function vInicio(){const t=today();const nx=proximos();const ativo=nx.find(m=>!m.out);let h='';
+  if(!IS.apk&&IS.android&&!IS.ios)h+=`<a class="glass ban" href="${APK_URL}" style="color:inherit;text-decoration:none">${ic('dl')}<span class="grow small"><b>Baixe o app Android</b> para receber os avisos mesmo com o app fechado.</span>${ic('right')}</a>`;
+  const al=S.alerts.filter(a=>!a.lido).slice(0,3);if(al.length)h+=`<div class="glass card"><h2>${ic('bell','')} Avisos</h2>${al.map(a=>`<div class="row"><span class="grow small">${esc(a.txt)}</span></div>`).join('')}<div class="btns" style="margin-top:8px"><button class="btn sm" id="alok">Marcar como visto</button></div></div>`;
+  if(ativo){const k=ativo.k,c=cor(k),dd=diffD(t,k);
+    h+=`<section class="glass hero ${c==='v'?'v':''}" id="hero"><div class="k">Seu próximo serviço · previsão</div><div class="d">${dd===0?'Hoje':dd===1?'Amanhã':cap(fmtL(k))}</div>
+     <div class="f">${esc(ativo.l)}</div><div class="btns" style="margin:10px 0 2px;gap:6px">${corPill(k)}${stPill(k)}${ativo.mk==='🔵'?'<span class="pill p-i">puxado</span>':ativo.mk==='🟢'?'<span class="pill p-i">troca</span>':''}</div>
+     ${dd>1?`<div class="cdn"><b>${dd}</b><small>dias</small></div>`:''}${ativo.no?`<p class="small mut" style="margin-top:6px">No lugar do ${esc(ativo.no)}</p>`:''}${diaInfo(k)&&diaInfo(k).tr?`<p class="small mut" style="margin-top:4px">${esc(diaInfo(k).tr)}</p>`:''}
+     ${trocaInfo(k)}<div class="btns" style="margin-top:12px"><button class="btn sm" data-gu="${k}">${ic('ppl')}Ver guarnição</button><button class="btn sm" data-tr="${k}">${ic('swap')}Pedi troca</button><button class="btn sm" data-ag="${k}">${ic('cal')}Pôr na agenda</button></div></section>`;
+    const out=nx.filter(m=>m.out);out.forEach(m=>h+=`<div class="glass card"><span class="pill p-w">${m.mk==='🔴'?'impedido':'trocado'}</span> <b style="margin-left:6px">${fmtC(m.k)}</b> · ${esc(m.l)}${m.por?`<br><small class="mut">No seu lugar: ${esc(m.por)}</small>`:''}</div>`)}
+  else h+=`<section class="glass hero"><div class="k">Seu próximo serviço</div><div class="d" style="font-size:1.5rem">Ainda não está na previsão</div><p class="mut small">A previsão publicada vai até ${S.esc.fim?fmtL(S.esc.fim):'—'}. Veja abaixo quando deve ser.</p></section>`;
+  const E=S.est||{};const est=(c)=>{const e=E[c];if(!e)return `<div class="row"><span class="pill ${c==='v'?'p-v':'p-p'}">${c==='v'?'Vermelha':'Preta'}</span><span class="grow small mut">Poucos dados para estimar.</span></div>`;
+    return `<div class="row"><span class="pill ${c==='v'?'p-v':'p-p'}">${c==='v'?'Vermelha':'Preta'}</span><span class="grow"><b>${e.lo===e.hi?fmtC(e.lo):fmtS(e.lo)+' a '+fmtS(e.hi)}</b><br><small class="mut">${esc(e.L)} · confiança ${e.conf} · base: ${e.n} serviço${e.n>1?'s':''}${e.incerta?' · <span style="color:var(--warn-t)">incerta: você não aparece há algum tempo</span>':''}</small></span></div>`};
+  h+=`<div class="glass card est" id="estc"><h2>Previsão aproximada ${ativo?'depois deste':''}</h2>${est('p')}${est('v')}<p class="small mut" style="margin-top:8px">Cálculo pelo histórico da planilha. Não considera férias, dispensas ou missões. Não é escala.</p></div>`;
+  h+=`<div class="glass card"><h2>Hoje e amanhã</h2>${[0,1].map(o=>{const k=addD(t,o);const d=diaInfo(k);const g=d&&d.g.find(x=>/^oficial de dia/i.test(nz(x.l)));const p=g&&g.e.find(e=>!e.out);return `<button class="row" style="width:100%;text-align:left" data-dia="${k}"><span style="width:84px"><small class="mut">${o?'Amanhã':'Hoje'}</small><br><b class="mono">${fmtS(k)}</b></span><span class="grow">${p?`<small class="mut">Of Dia</small><br><b>${esc(p.pg)} ${esc(p.nome)}</b>`:'<span class="mut">—</span>'}</span>${corPill(k)}</button>`}).join('')}</div>`;
+  return h+foot()}
+function vCal(){const t=today();if(!calM)calM=t.slice(0,7);const [y,mo]=calM.split('-').map(Number);const first=new Date(y,mo-1,1,12);const dim=new Date(y,mo,0).getDate();
+  const M={};S.meus.forEach(m=>{(M[m.k]||(M[m.k]=[])).push(m)});const E=S.est||{};
+  const inE=(k,c)=>E[c]&&k>=E[c].lo&&k<=E[c].hi;let cells='';for(let i=0;i<first.getDay();i++)cells+='<span></span>';
+  for(let d=1;d<=dim;d++){const k=`${calM}-${pad2(d)}`;const c=cor(k);const ms=M[k]||[];const on=ms.find(m=>!m.out),tr=ms.find(m=>m.out);
+    let cl='cd'+(c==='v'?' vr':'')+(k===t?' hj':'');let tag='';
+    if(on){cl+=k<t?' ja':' esc';tag=k<t?'✓':'prev'}else if(tr){cl+=' tr';tag=tr.mk==='🔴'?'imp':'troca'}
+    else if(k>(S.esc.fim||t)&&inE(k,c))cl+=c==='v'?' ev':' ep';
+    if(S.trocas[k]&&S.trocas[k].st==='ag')tag='⏳';
+    cells+=`<button class="${cl}" data-cd="${k}">${d}${tag?`<i>${tag}</i>`:''}</button>`}
+  const lg=(s,t)=>`<span><s style="${s}"></s>${t}</span>`;
+  return `<div class="glass card"><div class="calh"><button class="icb" id="cp" aria-label="Mês anterior">${ic('left')}</button><b>${MES[mo-1]} ${y}</b><button class="icb" id="cn" aria-label="Próximo mês">${ic('right')}</button></div>
+   <div class="calg">${SEMC.map(s=>`<span class="wd">${s[0]}</span>`).join('')}${cells}</div>
+   <div class="leg">${lg('background:var(--mut2)','Serviço já tirado ✓')}${lg('background:var(--brass2)','Escalado (previsão)')}${lg('border:2px dashed var(--estp)','Previsão possível · dia de semana (preta)')}${lg('border:2px dashed var(--estv)','Previsão possível · fim de semana, feriado ou expediente (vermelha)')}${lg('background:var(--redbg)','Dia de escala vermelha')}${lg('background:var(--blkbg);border-color:var(--line)','Dia de escala preta')}</div>
+   ${S.corErr&&!Object.keys(S.cor||{}).length?`<p class="small mut" style="margin-top:10px">Cores dos dias pelo calendário de feriados (não consegui ler as cores da planilha neste aparelho).</p>`:''}</div>`+foot()}
+function vMinha(){const t=today();const nx=S.meus.filter(m=>m.k>=t),pa=S.meus.filter(m=>m.k<t).reverse();
+  const it=m=>`<button class="row" style="width:100%;text-align:left" data-cd="${m.k}"><span style="width:92px"><b class="mono">${fmtC(m.k)}</b><br><small class="mut">${m.k.slice(0,4)}</small></span><span class="grow"><span class="${m.out?'gp x':'gp'}">${esc(m.l)}</span>${m.out?`<br><small class="mk">${m.mk==='🔴'?'impedido':'substituído'}${m.por?' · no seu lugar: '+esc(m.por):''}</small>`:m.no?`<br><small class="mk">no lugar do ${esc(m.no)}</small>`:''}</span>${corPill(m.k)}</button>`;
+  return `<div class="glass card"><h2>Próximos (previsão)</h2>${nx.length?nx.map(it).join(''):'<p class="mut small">Nenhum na previsão publicada.</p>'}</div>
+   <div class="glass card"><h2>Já tirados (planilha)</h2>${pa.length?pa.slice(0,60).map(it).join(''):'<p class="mut small">Nenhum encontrado.</p>'}</div>`+foot()}
+function vDia(){const t=today();if(!diaSel||!diaInfo(diaSel))diaSel=diaInfo(diaSel)?diaSel:t;const ks=Object.keys(S.esc.map||{}).filter(k=>k>=addD(t,-1)).sort().slice(0,14);
+  const d=diaInfo(diaSel);let h=`<div class="chips">${ks.map(k=>`<button class="chip ${k===diaSel?'on':''} ${cor(k)==='v'?'v':''}" data-ds="${k}">${k===t?'Hoje':k===addD(t,1)?'Amanhã':fmtC(k)}</button>`).join('')}</div>`;
+  h+=`<div class="glass card"><div class="btns" style="gap:6px;margin-bottom:8px"><b style="flex:1">${cap(fmtL(diaSel))}</b>${corPill(diaSel)}</div>${stPill(diaSel)}${d&&d.tr?`<small class="mut" style="display:block;margin-top:4px">${esc(d.tr)}</small>`:''}</div>`;
+  h+=guarnicao(diaSel);return h+foot()}
+function guarnicao(k){const d=diaInfo(k);if(!d)return `<div class="glass card"><p class="mut">Sem dados da escala para este dia.</p></div>`;const me=S.eu&&S.eu.id;
+  const rowsOS=[],rowsCS=[];d.g.forEach(g=>{const os=g.e.filter(e=>e.nome);const cs=g.e.filter(e=>!e.nome&&!e.out);
+    if(os.length)rowsOS.push(`<div class="row" style="align-items:flex-start"><span class="grow"><div class="gl">${esc(g.l)}</div>${os.map(e=>`<div class="gp ${e.out?'x':''} ${meuId(e)?'me':''}">${esc(e.pg)} ${esc(e.nome)}${e.om?` <small class="mut">· ${esc(e.om)}</small>`:''}${e.mk?` <small class="mk">${esc(MK[e.mk]||'')}</small>`:''}</div>`).join('')}</span></div>`);
+    else if(cs.length||g.cod)rowsCS.push(`<div class="row"><span class="grow"><div class="gl">${esc(g.l)}</div><small>${cs.length?cs.map(e=>esc(e.pg)+(e.om?' · '+esc(e.om):'')).join(' / '):esc(g.cd||g.cod)}</small></span></div>`)});
+  return `<div class="glass card"><h2>Guarnição · oficiais e sargentos</h2>${rowsOS.join('')||'<p class="mut small">—</p>'}</div>${rowsCS.length?`<div class="glass card"><h2>Cabos e soldados · a cargo de</h2>${rowsCS.join('')}</div>`:''}`}
+function vAj(){const A=S.av;const tg=(k,l)=>`<label class="row"><span class="grow">${l}</span><input type="checkbox" data-av="${k}" ${A[k]?'checked':''} style="width:22px;height:22px;accent-color:var(--brass)"></label>`;
+  return `<div class="glass card"><h2>Eu</h2><div class="row"><span class="grow"><b>${esc(S.eu.pg)} ${esc(S.eu.nome)}</b><br><small class="mut">${esc(S.eu.om)}</small></span><button class="btn sm" id="tq">Trocar</button></div></div>
+   <div class="glass card"><h2>Avisos</h2>${tg('entrou','Meu nome entrou na previsão')}${tg('mudou','Meu serviço mudou')}${tg('troca','Troca e substituição')}
+    <div class="row"><span class="grow">Véspera, às</span><input class="in" type="time" data-hr="vesp" value="${A.vesp}" style="width:120px;min-height:42px"></div>
+    <div class="row"><span class="grow">No dia, às</span><input class="in" type="time" data-hr="dia" value="${A.dia}" style="width:120px;min-height:42px"></div>
+    ${IS.apk?`<div class="btns" style="margin-top:8px"><button class="btn sm" id="ta">${ic('bell')}Testar aviso</button><button class="btn sm" id="bt">Liberar da economia de bateria</button></div><p class="small mut" style="margin-top:8px">Os avisos chegam mesmo com o app fechado. Em Xiaomi/Samsung, libere o app da economia de bateria para não perder avisos.</p>`
+      :IS.ios?`<div class="infobox" style="margin-top:8px">${ic('info')}<span>No iPhone, o app confere a escala quando você abre. Abra 1× por dia. Véspera e no dia: use "Pôr na agenda".</span></div>`
+      :`<div class="infobox" style="margin-top:8px">${ic('info')}<span>No navegador, os avisos aparecem quando o app está aberto. Para receber com o app fechado, instale o <a href="${APK_URL}" style="color:var(--brass2)">app Android</a>.</span></div>`}</div>
+   <div class="glass card"><h2>Ajuda</h2><div class="btns"><button class="btn sm" id="tu">Ver tutorial</button>${IS.ios?'<button class="btn sm" id="ti">Como instalar no iPhone</button>':''}</div>
+    <p class="small mut" style="margin-top:10px">Para quem usa iPhone, mande o link: <b>${esc(HOME_URL)}</b> · Android: o arquivo do app.</p></div>
+   <div class="glass card"><h2>Segurança</h2><p class="small mut">Print e gravação de tela não são permitidos. Os dados ficam só neste aparelho, cifrados; o app não envia nada a ninguém.</p>
+    <div class="btns" style="margin-top:10px"><button class="btn sm danger" id="del">Saí da OM · apagar tudo</button></div></div>
+   <p class="foot">Meu Serviço · versão ${VERSION}<br>Previsão da escala. Confira sempre no Boletim Interno.</p>`}
+function bind(){const v=$('#view');
+  $$('[data-gu]',v).forEach(b=>b.onclick=()=>{diaSel=b.dataset.gu;irTab('dia')});
+  $$('[data-tr]',v).forEach(b=>b.onclick=()=>pedirTroca(b.dataset.tr));
+  $$('[data-ag]',v).forEach(b=>b.onclick=()=>agenda(b.dataset.ag));
+  $$('[data-dia]',v).forEach(b=>b.onclick=()=>{diaSel=b.dataset.dia;irTab('dia')});
+  $$('[data-ds]',v).forEach(b=>b.onclick=()=>{diaSel=b.dataset.ds;render()});
+  $$('[data-cd]',v).forEach(b=>b.onclick=()=>detalheDia(b.dataset.cd));
+  $('#alok')&&($('#alok').onclick=()=>{S.alerts.forEach(a=>a.lido=1);save();render()});
+  $('#cp')&&($('#cp').onclick=()=>{const [y,m]=calM.split('-').map(Number);const d=new Date(y,m-2,1);calM=ymd(d).slice(0,7);render()});
+  $('#cn')&&($('#cn').onclick=()=>{const [y,m]=calM.split('-').map(Number);const d=new Date(y,m,1);calM=ymd(d).slice(0,7);render()});
+  $$('[data-av]',v).forEach(i=>i.onchange=()=>{S.av[i.dataset.av]=i.checked?1:0;save();apkSync()});
+  $$('[data-hr]',v).forEach(i=>i.onchange=()=>{if(i.value){S.av[i.dataset.hr]=i.value;save();apkSync()}});
+  $('#tq')&&($('#tq').onclick=()=>telaQuem(true));
+  $('#tu')&&($('#tu').onclick=()=>{irTab('inicio');setTimeout(tutorial,300)});
+  $('#ti')&&($('#ti').onclick=()=>{S.iosNav=0;telaIOS();const b=$('#nav');b&&(b.textContent='Voltar',b.onclick=()=>{S.iosNav=1;semScr();render()})});
+  $('#ta')&&($('#ta').onclick=()=>{try{API().notificar('Meu Serviço','Teste de aviso: está funcionando.')}catch(e){}});
+  $('#bt')&&($('#bt').onclick=()=>{try{API().bateria()}catch(e){}});
+  $('#del')&&($('#del').onclick=()=>sheet(`<h3>Apagar tudo?</h3><p class="mut" style="margin-bottom:14px">Apaga seu nome, a escala guardada, as trocas informadas e os avisos deste aparelho. Não pode ser desfeito.</p><div class="btns"><button class="btn danger" id="y" style="flex:1">Apagar</button><button class="btn" id="n">Cancelar</button></div>`,d=>{$('#n',d).onclick=closeSheet;$('#y',d).onclick=async()=>{closeSheet();await apagarTudo();S=NEW();ready=false;$('#app').innerHTML='';fluxo()}}));
+}
+function detalheDia(k){const t=today();const ms=S.meus.filter(m=>m.k===k);const E=S.est||{};const c=cor(k);const est=E[c]&&k>=E[c].lo&&k<=E[c].hi&&k>(S.esc.fim||t);
+  const fer=feriados(+k.slice(0,4))[k];
+  sheet(`<h3>${cap(fmtL(k))}</h3><div class="btns" style="gap:6px;margin-bottom:10px">${corPill(k)}${stPill(k)}${fer?`<span class="pill p-v">${esc(fer)}</span>`:''}</div>
+   ${ms.map(m=>`<p><b>${m.out?'<s>':''}${esc(m.l)}${m.out?'</s>':''}</b> ${m.out?`<span class="mk">${m.mk==='🔴'?'impedido':'trocado'}${m.por?' · no seu lugar: '+esc(m.por):''}</span>`:k<t?'<span class="pill">tirado</span>':'<span class="pill p-ok">escalado (previsão)</span>'}</p>`).join('')}
+   ${!ms.length&&est?`<p class="mut">Previsão possível para você (${esc(E[c].L)}), confiança ${E[c].conf}. Não é escala.</p>`:''}
+   ${!ms.length&&!est?'<p class="mut">Você não está escalado neste dia.</p>':''}${trocaInfo(k)}
+   <div class="btns" style="margin-top:14px">${diaInfo(k)?`<button class="btn sm" id="g">${ic('ppl')}Ver guarnição</button>`:''}${ms.some(m=>!m.out)&&k>=t?`<button class="btn sm" id="tr">${ic('swap')}Pedi troca</button><button class="btn sm" id="ag">${ic('cal')}Pôr na agenda</button>`:''}${!ms.some(m=>!m.out)&&k>=t&&diaInfo(k)?`<button class="btn sm" id="cb">${ic('plus')}Vou cobrir alguém</button>`:''}</div>`,d=>{
+  $('#g',d)&&($('#g',d).onclick=()=>{closeSheet();diaSel=k;irTab('dia')});$('#tr',d)&&($('#tr',d).onclick=()=>{closeSheet();pedirTroca(k)});$('#ag',d)&&($('#ag',d).onclick=()=>{closeSheet();agenda(k)});$('#cb',d)&&($('#cb',d).onclick=()=>{closeSheet();pedirTroca(k,'entra')})})}
+function pedirTroca(k,tipo='sai'){const tr=S.trocas[k];
+  if(tr&&tr.st==='ag')return sheet(`<h3>Troca informada</h3>${trocaInfo(k)}<div class="btns" style="margin-top:14px"><button class="btn danger" id="cx" style="flex:1">Cancelar o aviso de troca</button><button class="btn" id="f">Fechar</button></div>`,d=>{$('#f',d).onclick=closeSheet;$('#cx',d).onclick=()=>{delete S.trocas[k];save();apkSync();closeSheet();render();toast('Aviso de troca cancelado')}});
+  sheet(`<h3>${tipo==='sai'?'Pedi troca':'Vou cobrir alguém'}</h3><div class="warnbox">${ic('warn')}<span><b>Isto só informa ao app</b> que você ${tipo==='sai'?'pediu uma troca':'combinou cobrir um serviço'} e está aguardando a escala ser atualizada. <b>Não é um pedido de troca</b> e não avisa ninguém. A troca segue o trâmite normal e só vale quando sair no Boletim Interno.</span></div>
+   <p class="small mut" style="margin:12px 0 6px">${tipo==='sai'?'Com quem (opcional):':'No lugar de quem (opcional):'}</p><input class="in" id="cm" list="pl" placeholder="Nome de guerra"><datalist id="pl">${S.pes.map(p=>`<option value="${esc(p.pg+' '+p.nome)}">`).join('')}</datalist>
+   <p class="small mut" style="margin-top:8px">Quando a planilha mudar, você recebe o aviso "Seu serviço foi trocado". Se faltarem 2 dias e nada mudar, o app lembra você.</p>
+   <div class="btns" style="margin-top:14px"><button class="btn pri" id="ok" style="flex:1">Entendi, marcar</button><button class="btn" id="cc">Cancelar</button></div>`,d=>{
+   $('#cc',d).onclick=closeSheet;$('#ok',d).onclick=()=>{vib(12);S.trocas[k]={tipo,com:$('#cm',d).value.trim(),ts:Date.now(),st:'ag'};save();apkSync();closeSheet();render();toast('⏳ Aguardando atualização da escala')}})}
+function agenda(k){const m=S.meus.find(x=>x.k===k&&!x.out);if(!m)return;const tit=`Serviço: ${m.l}`;const desc='Previsão do app Meu Serviço. Confira no Boletim Interno.';
+  const a=API();const [hh,mm]=(S.av.dia||'07:00').split(':').map(Number);const st=dOf(k);st.setHours(8,0,0,0);const en=new Date(st);en.setDate(en.getDate()+1);
+  if(a&&a.agenda){try{a.agenda(tit,desc,st.getTime(),en.getTime());return}catch(e){}}
+  const f=d=>d.getUTCFullYear()+pad2(d.getUTCMonth()+1)+pad2(d.getUTCDate())+'T'+pad2(d.getUTCHours())+pad2(d.getUTCMinutes())+'00Z';
+  const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//MeuServico//PT','BEGIN:VEVENT','UID:ms-'+k+'@meuservico','DTSTAMP:'+f(new Date()),'DTSTART:'+f(st),'DTEND:'+f(en),'SUMMARY:'+tit,'DESCRIPTION:'+desc,
+    'BEGIN:VALARM','TRIGGER:-PT14H','ACTION:DISPLAY','DESCRIPTION:Amanhã: '+tit,'END:VALARM','BEGIN:VALARM','TRIGGER:-PT1H30M','ACTION:DISPLAY','DESCRIPTION:Hoje: '+tit,'END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+  const u=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));const l=document.createElement('a');l.href=u;l.download=`servico-${k}.ics`;document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);toast('Abra o arquivo para pôr na agenda')}
+/* folha */
+function sheet(h,fn){const d=$('#dlg');d.innerHTML=`<div class="sh glass">${h}</div>`;d.onclick=e=>{if(e.target===d)closeSheet()};if(!d.open)d.showModal();fn&&fn(d)}
+function closeSheet(){const d=$('#dlg');if(d.open)d.close();d.innerHTML=''}
+/* puxar para atualizar */
+function ptr(){const v=$('#view');let y0=null,dy=0;v.addEventListener('touchstart',e=>{y0=v.scrollTop<=0?e.touches[0].clientY:null;dy=0},{passive:true});
+  v.addEventListener('touchmove',e=>{if(y0==null)return;dy=e.touches[0].clientY-y0;const p=$('#ptr');if(p)p.style.height=Math.max(0,Math.min(54,dy/2.2))+'px'},{passive:true});
+  v.addEventListener('touchend',()=>{const p=$('#ptr');if(p)p.style.height='0';if(y0!=null&&dy>130){vib(10);atualizar(true)}y0=null})}
+
+/* ============ tutorial ============ */
+const TUT=[['#hero,.hero','Seu próximo serviço','Aqui aparece o seu próximo serviço da previsão, com a cor da escala e quantos dias faltam.'],
+ ['[data-gu]','Ver guarnição','Mostra quem está de serviço com você no mesmo dia.'],
+ ['[data-tr]','Pedi troca (só informativo)','Marque quando pedir troca. O app avisa quando a planilha mudar. Não é um pedido de troca.'],
+ ['#estc','Previsão aproximada','Estimativa da próxima preta e vermelha pelo seu histórico. Não é escala.'],
+ ['#tabs button[data-t=cal]','Calendário','Serviços já tirados, escalados e as previsões possíveis, com as cores preta e vermelha.'],
+ ['.foot','Vale o Boletim Interno','O app é só uma previsão. Confira sempre no Boletim Interno.']];
+function tutorial(){if(tab!=='inicio')irTab('inicio');let i=0;const box=document.createElement('div');box.id='tut';document.body.appendChild(box);
+  const fim=()=>{box.remove();S.tut=1;save()};
+  const show=()=>{while(i<TUT.length&&!$(TUT[i][0]))i++;if(i>=TUT.length)return fim();const [sel,t,p]=TUT[i];const el=$(sel);el.scrollIntoView({block:'center'});
+    setTimeout(()=>{const r=el.getBoundingClientRect();const top=r.top>innerHeight/2;
+      box.innerHTML=`<div class="hole" style="left:${r.left-6}px;top:${r.top-6}px;width:${r.width+12}px;height:${r.height+12}px"></div><div class="tip" style="${top?`bottom:${innerHeight-r.top+16}px`:`top:${r.bottom+16}px`}"><b>${t}</b><p>${p}</p><div class="btns"><button class="btn pri sm" id="tn" style="flex:1">${i<TUT.length-1?'Próximo':'Concluir'}</button><button class="btn sm" id="ts">Pular</button></div><small class="mut">${i+1}/${TUT.length}</small></div>`;
+      $('#tn').onclick=()=>{i++;show()};$('#ts').onclick=fim},250)};show()}
+
+/* ============ atualização automática do app e conferências periódicas ============ */
+async function chkUpd(){try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const j=await r.json();
+  if(j.v&&j.v!==VERSION){const safe=()=>!$('dialog[open]')&&!$('#tut')&&!$('#pad')&&!document.activeElement.matches('input');
+    const go=async()=>{if(!safe())return setTimeout(go,20000);await flush();sessionStorage.setItem('ms.upd',j.v);try{const rg=await navigator.serviceWorker.getRegistration();rg&&await rg.update()}catch(e){}location.reload()};go()}}catch(e){}}
+function tick(){if(!S||!S.cfg)return;const e=S.esc;const last=e.ts?new Date(e.ts):null;const now=new Date();
+  const marks=[8*60+10,11*60+10,16*60+10].map(m=>{const x=new Date();x.setHours(0,m,0,0);return x}).filter(x=>x<=now);
+  if(!last||now-last>2*3600e3||marks.some(x=>last<x))atualizar(false);verifTrocasAtrasadas()}
+
+/* ============ início ============ */
+(async()=>{
+  if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+  S=await load();const up=sessionStorage.getItem('ms.upd');if(up){sessionStorage.removeItem('ms.upd');setTimeout(()=>toast('✓ Aplicativo atualizado — versão '+up),600)}
+  wm();fluxo();
+  if(S.cfg&&S.mes===mesAtual()&&S.eu){apkSync();setTimeout(tick,400)}
+  checarControle();setInterval(()=>{if(S&&S.cfg&&!document.hidden)tick()},5*60000);setInterval(chkUpd,30*60000);setTimeout(chkUpd,8000);setInterval(checarControle,6*3600e3);
+  setInterval(()=>{rerenderUpd()},60000);
+})();
+</script>
+</body>
+</html>

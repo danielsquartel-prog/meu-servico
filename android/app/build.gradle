@@ -1,0 +1,20 @@
+plugins { id 'com.android.application' }
+android {
+  namespace 'br.meuservico.app'
+  compileSdk 34
+  defaultConfig {
+    applicationId 'br.meuservico.app'
+    minSdk 24
+    targetSdk 34
+    versionCode Integer.parseInt(System.getenv('VCODE') ?: '1')
+    versionName System.getenv('VNAME') ?: '1.0'
+  }
+  signingConfigs {
+    rel { storeFile file('meuservico.jks'); storePassword 'meuservico-teste'; keyAlias 'meuservico'; keyPassword 'meuservico-teste' }
+  }
+  buildTypes { release { minifyEnabled false; signingConfig signingConfigs.rel } }
+  compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}
+dependencies {
+  implementation 'androidx.work:work-runtime:2.9.1'
+}
